@@ -12,10 +12,10 @@ using System.Windows.Shapes;
 
 namespace WelcomeAndModeSelection {
     /// <summary>
-    /// Interaction logic for ReadOnlyDashboard.xaml
+    /// Interaction logic for AfspraakDashboard.xaml
     /// </summary>
-    public partial class ReadOnlyDashboard : Window {
-        public ReadOnlyDashboard() {
+    public partial class AfspraakDashboard : Window {
+        public AfspraakDashboard(Enum userMode) {
             InitializeComponent();
         }
     }

@@ -15,22 +15,20 @@ namespace WelcomeAndModeSelection;
 /// Interaction logic for MainWindow.xaml
 /// </summary>
 public partial class MainWindow : Window {
+    public enum UserMode {
+        Admin,
+        ReadOnly
+    }
     public MainWindow() {
         InitializeComponent();
-
-        ReadOnlyBtn.Click += new RoutedEventHandler(ReadOnlyBtn_Click);
-        AdminBtn.Click += new RoutedEventHandler(AdminBtn_Click);
     }
 
     private void ReadOnlyBtn_Click(object sender, RoutedEventArgs e) {
-        ReadOnlyDashboard dashboard = new ReadOnlyDashboard();
+        AfspraakDashboard dashboard = new AfspraakDashboard(UserMode.ReadOnly);
         dashboard.Show();
-
-        Application.Current.MainWindow = dashboard;
-        this.Close();
     }
 
     private void AdminBtn_Click(object sender, RoutedEventArgs e) {
-
+        AfspraakDashboard dashboard = new AfspraakDashboard(UserMode.Admin);
     }
 }
