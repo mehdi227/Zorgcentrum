@@ -1,22 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 
-namespace WelcomeAndModeSelection {
-    /// <summary>
-    /// Interaction logic for AfspraakDashboard.xaml
-    /// </summary>
-    public partial class AfspraakDashboard : Window {
-        public AfspraakDashboard(Enum userMode) {
-            InitializeComponent();
-        }
+namespace WelcomeAndModeSelection; 
+/// <summary>
+/// Interaction logic for AfspraakDashboard.xaml
+/// </summary>
+public partial class AfspraakDashboard : Window {
+    private UserMode _userMode;
+    public AfspraakDashboard(UserMode userMode) {
+        InitializeComponent();
     }
 }

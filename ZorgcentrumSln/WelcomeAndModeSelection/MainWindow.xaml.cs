@@ -15,10 +15,6 @@ namespace WelcomeAndModeSelection;
 /// Interaction logic for MainWindow.xaml
 /// </summary>
 public partial class MainWindow : Window {
-    public enum UserMode {
-        Admin,
-        ReadOnly
-    }
     public MainWindow() {
         InitializeComponent();
     }
@@ -30,5 +26,6 @@ public partial class MainWindow : Window {
 
     private void AdminBtn_Click(object sender, RoutedEventArgs e) {
         AfspraakDashboard dashboard = new AfspraakDashboard(UserMode.Admin);
+        dashboard.Show();
     }
 }
