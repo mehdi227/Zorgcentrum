@@ -3,10 +3,11 @@
     <Project Path="ZorgcentrumSln.Buildingblocks/ZorgcentrumSln.Buildingblocks.csproj" />
   </Folder>
   <Folder Name="/01 Presentatie/">
-    <Project Path="ConsoleApp/ConsoleApp.csproj" Id="88646499-ba57-4b63-b395-04938b2ea164" />
-    <Project Path="ZorgcentrumSln.Presentatie.Desktop/ZorgcentrumSln.Presentatie.Desktop.csproj" Id="52169d42-394f-48c8-abeb-938cd8f56e1d" />
-    <Project Path="ZorgcentrumSln.Presentatie.ImportApp/ZorgcentrumSln.Presentatie.ImportApp.csproj" Id="092ead69-4286-4408-9a4e-a6a0939272b2" />
+    <Project Path="WelcomeAndModeSelection/WelcomeAndModeSelection.csproj" Id="549bfc77-cf55-4365-bdb0-558df6945fc3" />
   </Folder>
+  <Folder Name="/01 Presentatie/AfspraakImportAppCui/" />
+  <Folder Name="/01 Presentatie/ArtsImportAppCui/" />
+  <Folder Name="/01 Presentatie/PatientImportAppCui/" />
   <Folder Name="/02 Application Services/">
     <Project Path="PersoonService/ZorgcentrumSln.ApplicationServicesProject.csproj" Id="817bc18f-e6e8-4cd7-9dc2-efc70195e32b" />
   </Folder>
@@ -14,7 +15,6 @@
     <Project Path="ZorgcentrumSln.BL/ZorgcentrumSln.BL.csproj" />
   </Folder>
   <Folder Name="/04 Infrastructuur/">
-    <Project Path="ZorgcentrumSln.AfspraakRepoHardcoded/ZorgcentrumSln.Infrastructuur.PersistentieHardcoded.csproj" Id="b72cd9dc-a505-4759-8a77-d83507c7cc77" />
     <Project Path="ZorgcentrumSln.PersistentieBestand/ZorgcentrumSln.PersistentieBestand.csproj" Id="f4ed6bdb-54bd-4fa8-acdc-bbeadcb7a581" />
   </Folder>
   <Folder Name="/05 xUnit Tests/">

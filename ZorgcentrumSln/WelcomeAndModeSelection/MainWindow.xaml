@@ -1,0 +1,67 @@
+﻿<Window x:Class="WelcomeAndModeSelection.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WelcomeAndModeSelection"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800"
+        WindowState="Maximized">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="auto"/>
+        </Grid.RowDefinitions>
+
+
+        <TextBlock Text="Welkom"
+           FontSize="36"
+           FontWeight="Bold"
+           FontFamily="Segoe UI"
+           Foreground="#315B78"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Center"
+           Margin="0,30,0,20"/>
+
+        <WrapPanel Grid.Row="1"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Center">
+
+            <TextBlock
+               Text="Deze applicatie maakt het mogelijk om afspraken efficiënt te beheren en patiënten en artsen te registreren. Daarnaast kan de gebruiker de geïmporteerde afspraken, patiënten en artsen overzichtelijk raadplegen."
+               TextWrapping="Wrap"
+               TextAlignment="Center"
+               FontSize="17"
+               Foreground="#555555"
+               MaxWidth="600"
+               Margin="20"/>
+
+        </WrapPanel>
+
+        <WrapPanel Grid.Row="2"
+           HorizontalAlignment="Center"
+           VerticalAlignment="Center"
+           Margin="0,20">
+
+            <Button Name="AdminBtn"
+            Content="Admin"
+            FontWeight="Bold"
+            FontSize="16"
+            Width="160" Height="45"
+            Margin="10"
+            ToolTip="Enter admin mode"
+            Click="AdminBtn_Click"/>
+
+            <Button Name="ReadOnlyBtn"
+            Content="Read-Only"
+            FontWeight="Bold"
+            FontSize="16"
+            Width="160" Height="45"
+            Margin="10"
+            ToolTip="Enter read-only mode"
+            Click="ReadOnlyBtn_Click"/>
+
+        </WrapPanel>
+    </Grid>
+</Window>
