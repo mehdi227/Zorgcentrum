@@ -18,7 +18,7 @@ public class Afdeling {
         Specialiteit = specialiteit;
     }
 
-    public static Result<Afdeling> Create(AfdelingId id,string naam,string code, string specialiteit) {
+    public static Result<Afdeling> Create(AfdelingId id, string naam, string code, string specialiteit) {
         List<Error> errors = new();
 
         var createAfdelingId = AfdelingId.Create(id.Value);
@@ -69,17 +69,37 @@ public class Afdeling {
     public IReadOnlyCollection<Afspraak> Afspraken => _afspraken.AsReadOnly();
     public Result VoegAfspraakToe(Afspraak afspraak) {
         List<Error> errors = new();
-        if (!IngeschrevenArtsen.Contains(afspraak.artsRizivNr)) {
+        //controle is arts ingeschreven op de afdeling
+        if (!IngeschrevenArtsen.Contains(afspraak.ArtsRizivNr)) {
             errors.Add(new Error("De arts verbonden met deze afspraak is niet ingeschreven op deze afdeling."));
         }
+        //controle is patient ingeschreven op de afdeling
         if (!IngeschrevenPatienten.Contains(afspraak.PatientRrn)) {
             errors.Add(new Error("De patient verbonden met deze afspraak is niet ingeschreven op deze afdeling."));
         }
-        if (Afspraken.Any(a =>
+        bool artsHeeftOverlap = Afspraken.Any(a =>
+        a.ArtsRizivNr == afspraak.ArtsRizivNr &&
+        Overlapt(a, afspraak));
+
+        if (artsHeeftOverlap) {
+            errors.Add(Error.Create("De arts heeft al een afspraak op dit tijdstip."));
+        }
+
+        bool patientHeeftOverlap = Afspraken.Any(a =>
             a.PatientRrn == afspraak.PatientRrn &&
-            a.artsRizivNr == afspraak.artsRizivNr &&
-            a.DatumTijdStart.Day == afspraak.DatumTijdStart.Day)) {
-            errors.Add(new Error("Deze afpraak zou overlappen met een bestaande afspraak."));
+            Overlapt(a, afspraak));
+
+        if (patientHeeftOverlap) {
+            errors.Add(Error.Create("De patiënt heeft al een afspraak op dit tijdstip."));
+        }
+
+        bool patientHeeftAfspraakBijArts = Afspraken.Any(a =>
+            a.PatientRrn == afspraak.PatientRrn &&
+            a.ArtsRizivNr == afspraak.ArtsRizivNr &&
+            a.DatumTijdStart.Date == afspraak.DatumTijdStart.Date);
+
+        if (patientHeeftAfspraakBijArts) {
+            errors.Add(Error.Create("De patiënt heeft die dag al een afspraak bij deze arts."));
         }
         if (errors.Any()) {
             return Result.Failure(errors);
@@ -87,5 +107,12 @@ public class Afdeling {
             _afspraken.Add(afspraak);
             return Result.Succes();
         }
+    }
+    private bool Overlapt(Afspraak afspraakA, Afspraak afspraakB) {
+        DateTime eindeA = afspraakA.DatumTijdStart.AddMinutes(afspraakA.DuurMin);
+        DateTime eindeB = afspraakB.DatumTijdStart.AddMinutes(afspraakB.DuurMin);
+
+        return afspraakA.DatumTijdStart < eindeB &&
+               afspraakB.DatumTijdStart < eindeA;
     }
 }

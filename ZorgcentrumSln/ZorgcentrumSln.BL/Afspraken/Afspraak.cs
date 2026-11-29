@@ -10,6 +10,7 @@ public abstract class Afspraak {
         DuurMin = duurMin;
         AfdelingID = afdelingId;
         PatientRrn = patientRrn;
+        ArtsRizivNr = artsRizivNr;
     }
 
     public AfspraakId AfspraakID { get; }
@@ -20,7 +21,7 @@ public abstract class Afspraak {
 
     public RijksRegisterNr PatientRrn { get; }
 
-    public RizivNr artsRizivNr { get; }
+    public RizivNr ArtsRizivNr { get; }
 
     public AfdelingId AfdelingID { get; }
 

@@ -40,7 +40,7 @@ public abstract class Persoon {
             errors.Add(Error.Create("Naam mag niet leeg zijn"));
         }
         //controleergeldigheid attributen die valueobjecten  of entities gebruiken met de create methode
-        var createPersoonId = PersoonId.Create(PersoonId.CreateUnique().Value);
+        var createPersoonId = PersoonId.Create(id.Value);
 
         if (createPersoonId.IsFailure) {
             errors.AddRange(createPersoonId.Errors);
