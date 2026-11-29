@@ -11,7 +11,7 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Factories {
                     consultatie.DuurMin,
                     consultatie.AfdelingID,
                     consultatie.PatientRrn,
-                    consultatie.artsRizivNr),
+                    consultatie.ArtsRizivNr),
 
                 Operatie operatie => new OperatieDto(
                     operatie.AfspraakID,
@@ -19,7 +19,7 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Factories {
                     operatie.DuurMin,
                     operatie.AfdelingID,
                     operatie.PatientRrn,
-                    operatie.artsRizivNr,
+                    operatie.ArtsRizivNr,
                     operatie.Beschrijving),
 
                 Controle controle => new ControleDto(
@@ -28,7 +28,7 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Factories {
                     controle.DuurMin,
                     controle.AfdelingID,
                     controle.PatientRrn,
-                    controle.artsRizivNr,
+                    controle.ArtsRizivNr,
                     controle.ReferentieAfspraakID)
 
             };
