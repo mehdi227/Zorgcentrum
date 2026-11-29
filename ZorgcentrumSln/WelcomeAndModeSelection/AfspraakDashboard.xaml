@@ -7,6 +7,97 @@
         mc:Ignorable="d"
         Title="AfspraakDashboard" Height="450" Width="800">
     <Grid>
-        
+        <Grid.Resources>
+            <Style TargetType="DockPanel">
+                <Setter Property="Margin" Value="10"/>
+            </Style>
+        </Grid.Resources>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="250"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel>
+            <Label DockPanel.Dock="Top" Style="{StaticResource TitelStijl}" Content="Afspraken"/>
+            <TextBox x:Name="AfdelingFilterTextBox"
+                DockPanel.Dock="Top"
+                Margin="0,5"
+                Height="30"
+                TextChanged="AfdelingFilterTextBox_TextChanged"
+                ToolTip="Voer een afdelingscode in om op afdeling te filteren"/>
+
+            <ComboBox x:Name="ArtsFilterComboBox"
+                DockPanel.Dock="Top"
+                Margin="0,5"
+                MaxHeight="150"
+                IsEditable="False"
+                      ToolTip="Selecteer 1 of meerdere artsen om op artsen te filteren">
+            </ComboBox>
+            <ListView x:Name="AfsprakenListView" SelectionMode="Single" SelectionChanged="AfsprakenListView_SelectionChanged">
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn Header="Afdeling" Width="60" DisplayMemberBinding="{Binding Afdeling}"/>
+                        <GridViewColumn Header="Type" Width="30" DisplayMemberBinding="{Binding Type}"/>
+                        <GridViewColumn Header="Datum" Width="50" DisplayMemberBinding="{Binding Datum}"/>
+                        <GridViewColumn Header="Tijd" Width="50" DisplayMemberBinding="{Binding Datum}"/>
+                        <GridViewColumn Header="Duur" Width="60" DisplayMemberBinding="{Binding Duur}"/>
+                        <GridViewColumn Header="PatientRrn" Width="60" DisplayMemberBinding="{Binding PatientRrn}"/>
+                        <GridViewColumn Header="ArtsRrn" Width="50" DisplayMemberBinding="{Binding ArtsRrn}"/>
+                        <GridViewColumn Header="Extra1" Width="40" DisplayMemberBinding="{Binding Extra1}"/>
+                        <GridViewColumn Header="Extra2" Width="40" DisplayMemberBinding="{Binding Extra2}"/>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </DockPanel>
+
+        <DockPanel Grid.Column="1">
+            <Label DockPanel.Dock="Top" Style="{StaticResource TitelStijl}" Content="Details"/>
+            <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        Margin="0,5,0,0">
+                <StackPanel.Resources>
+                    <Style TargetType="Button">
+                        <Setter Property="Margin" Value="5,0,0,0"/>
+                        <Setter Property="Padding" Value="3"/>
+                    </Style>
+                </StackPanel.Resources>
+                <Button x:Name="ResetButton" Content="Reset" Click="ResetButton_Click"/>
+                <Button x:Name="VerwijderButton" Content="Verwijder" Click="VerwijderButton_Click"/>
+                <Button x:Name="UpdateButton" Content="Update" Click="UpdateButton_Click"/>
+                <Button x:Name="VoegToeButton" Content="Voeg Toe" Click="VoegToeButton_Click"/>
+            </StackPanel>
+            <StackPanel x:Name="AfspraakDetails">
+                <StackPanel.Resources>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Margin" Value="0,0,0,10"/>
+                    </Style>
+                </StackPanel.Resources>
+                <StackPanel>
+                    <Label Content="Type"/>
+                    <ComboBox x:Name="AfspraakTypeComboBox" SelectionChanged="AfspraakTypeComboBox_SelectionChanged"/>
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="Date"/>
+                    <DatePicker x:Name="AfspraakDatePicker" SelectedDateChanged="AfspraakDatePicker_SelectedDateChanged"/>
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="Time"/>
+                    <TextBox x:Name="TimeTextBox" ToolTip="Om welk uur begint de afspraak? (e.g. |14:30| !! zorg dat er een : tussen uur en minuten staat)"/>
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="Duur"/>
+                    <TextBox x:Name="DuurTextBox" ToolTip="Hoe lang duurt de afspraak?"/>
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="PatientRrn"/>
+                    <TextBox x:Name="PatientRrnTextBox" ToolTip="Voer het rijksregister nummer in van de patient."/>
+                </StackPanel>
+                <StackPanel>
+                    <Label Content="ArtsRrn"/>
+                    <TextBox x:Name="ArtsRrnTextBox" ToolTip="Voer het rijksregister nummer in van de arts."/>
+                </StackPanel>
+            </StackPanel>
+        </DockPanel>
     </Grid>
 </Window>
