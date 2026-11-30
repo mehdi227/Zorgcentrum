@@ -1,0 +1,56 @@
+﻿using ZorgcentrumSln.BL.Afspraken;
+using ZorgcentrumSln.BL.Interfaces;
+using ZorgcentrumSln.Buildingblocks.ValueObjects;
+
+namespace ZorgcentrumSln.Infrastructuur.PersistentieAfspraakHardcoded {
+    public class AfspraakRepository : IAfspraakRepository {
+        private HashSet<Afspraak> _afspraken = new() {
+
+        };
+
+        public Afspraak? GetById(AfspraakId id) {
+            Afspraak? afspraak = null;
+
+            foreach (Afspraak a in _afspraken) {
+                if (a.AfspraakID == id) {
+                    afspraak = a;
+                    break;
+                }
+            }
+
+            return afspraak;
+        }
+
+        public IEnumerable<Afspraak?> GetAll() {
+            return _afspraken;
+        }
+
+        public bool Insert(Afspraak? afspraak) {
+            if (afspraak is null)
+                throw new ArgumentNullException();
+
+            return _afspraken.Add(afspraak);
+        }
+
+        public bool Update(Afspraak? afspraak) {
+            Afspraak? oldAfspraak = GetById(afspraak.AfspraakID);
+
+            if (oldAfspraak is null)
+                return false;
+
+            Delete(afspraak.AfspraakID);
+            Insert(afspraak);
+
+            return true;
+        }
+
+        public bool Delete(AfspraakId? id) {
+            Afspraak? oldAfspraak = GetById(id);
+
+            if (oldAfspraak is null)
+                return false;
+
+            return _afspraken.Remove(oldAfspraak);
+        }
+    }
+}
