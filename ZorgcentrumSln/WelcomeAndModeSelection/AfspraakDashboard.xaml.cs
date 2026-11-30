@@ -3,7 +3,8 @@ using System.Windows;
 using ZorgcentrumSln.ApplicationServicesProject.Dtos;
 using ZorgcentrumSln.ApplicationServicesProject.Services;
 
-namespace WelcomeAndModeSelection; 
+namespace WelcomeAndModeSelection;
+
 /// <summary>
 /// Interaction logic for AfspraakDashboard.xaml
 /// </summary>

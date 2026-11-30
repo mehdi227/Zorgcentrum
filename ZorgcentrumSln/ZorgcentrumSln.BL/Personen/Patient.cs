@@ -1,18 +1,18 @@
-﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
-using ZorgcentrumSln.Buildingblocks.Results;
+﻿using ZorgcentrumSln.Buildingblocks.Results;
+using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
 namespace ZorgcentrumSln.BL.Personen;
 
 public class Patient : Persoon {
-    
+
     private Patient(PersoonId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate)
         : base(id, rrn, naam, voornaam, birthdate) {
     }
-    
+
     public static Result<Patient> Create(PersoonId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate) {
         //maak lege lijst van errors aan
         List<Error> errors = new();
-        
+
         //vraag aan de persoon klasse of er fouten zijn voor de gemeenschappelijke properties
         var patientResult = Patient.GetValidationErrors(id, naam, voornaam, rrn, birthdate);
 

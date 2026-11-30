@@ -1,7 +1,7 @@
-﻿using System.Globalization;
-using ZorgcentrumSln.Buildingblocks.Results;
+﻿using ZorgcentrumSln.Buildingblocks.Results;
 
-namespace ZorgcentrumSln.Buildingblocks.ValueObjects; 
+namespace ZorgcentrumSln.Buildingblocks.ValueObjects;
+
 public record RijksRegisterNr {
     public string Value { get; }
     private RijksRegisterNr(string value) {
@@ -35,7 +35,7 @@ public record RijksRegisterNr {
     public static bool IsValidDate(int year, int month, int day) {
         return month >= 1 && month <= 12 &&
             day >= 1 &&
-            day <= DateTime.DaysInMonth(year,month);
+            day <= DateTime.DaysInMonth(year, month);
     }
     public static bool IsChecksum97Valid(string value) {
         //eerste 9 digits

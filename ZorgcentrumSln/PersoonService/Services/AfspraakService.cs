@@ -8,7 +8,7 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 namespace ZorgcentrumSln.ApplicationServicesProject.Services {
     public class AfspraakService {
         private IAfspraakRepository _afspraakRepository;
-        
+
 
         public AfspraakService(IAfspraakRepository afspraakRepository) {
             _afspraakRepository = afspraakRepository;

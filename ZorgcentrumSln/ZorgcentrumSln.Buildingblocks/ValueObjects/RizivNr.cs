@@ -1,6 +1,7 @@
 ﻿using ZorgcentrumSln.Buildingblocks.Results;
 
-namespace ZorgcentrumSln.Buildingblocks.ValueObjects; 
+namespace ZorgcentrumSln.Buildingblocks.ValueObjects;
+
 public record RizivNr {
     private RizivNr(string value) {
         Value = value;

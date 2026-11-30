@@ -61,8 +61,8 @@ public abstract class Persoon {
             return Result<(String Naam, String Voornaam, RijksRegisterNr Rrn, PersoonId PersoonId, DateOnly Birthdate)>.Failure(errors);
         }
         //alles is goed verlopen er zijn geen errors dus return Result met Object
-        
-        return Result<(String Naam, String Voornaam, RijksRegisterNr Rrn, PersoonId PersoonId,DateOnly Birthdate)>.Succes((naam, voornaam, createRijksRegisterNummer.Value!, createPersoonId.Value!,birthdate));
+
+        return Result<(String Naam, String Voornaam, RijksRegisterNr Rrn, PersoonId PersoonId, DateOnly Birthdate)>.Succes((naam, voornaam, createRijksRegisterNummer.Value!, createPersoonId.Value!, birthdate));
     }
     public override bool Equals(object? obj) {
         return Equals(obj as Persoon);

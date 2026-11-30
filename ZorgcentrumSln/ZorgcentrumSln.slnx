@@ -15,7 +15,7 @@
     <Project Path="ZorgcentrumSln.BL/ZorgcentrumSln.BL.csproj" />
   </Folder>
   <Folder Name="/04 Infrastructuur/">
-    <Project Path="ZorgcentrumSln.PersistentieBestand/ZorgcentrumSln.PersistentieBestand.csproj" Id="f4ed6bdb-54bd-4fa8-acdc-bbeadcb7a581" />
+    <Project Path="ZorgcentrumSln.Infrastructuur.PersistentieAfspraakHardcoded/ZorgcentrumSln.Infrastructuur.PersistentieHardcoded.csproj" Id="18926416-9b8e-4997-9526-8cc08f2aafb3" />
   </Folder>
   <Folder Name="/05 xUnit Tests/">
     <Project Path="ZorgcentrumSln.ApplicationServices/ZorgcentrumSln.ApplicationServices.UT.csproj" Id="95429bc1-f0f6-4b00-a8ab-ff233f45e33a" />
