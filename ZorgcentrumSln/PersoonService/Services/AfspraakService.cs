@@ -7,14 +7,14 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
 namespace ZorgcentrumSln.ApplicationServicesProject.Services {
     public class AfspraakService {
-        private IAfspraakRepository _afspraakRepository;
+        private IAfspraakRepository _afspraakRepo;
 
 
-        public AfspraakService(IAfspraakRepository afspraakRepository) {
-            _afspraakRepository = afspraakRepository;
+        public AfspraakService(IAfspraakRepository afspraakRepo) {
+            _afspraakRepo = afspraakRepo;
         }
         public IReadOnlyCollection<AfspraakDto> GeefBeschikbareAfspraken() {
-            IEnumerable<Afspraak> afspraken = _afspraakRepository.GetAll();
+            IEnumerable<Afspraak> afspraken = _afspraakRepo.GetAll();
 
             List<AfspraakDto> afspraakDtos = new();
 
@@ -25,7 +25,7 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
             return afspraakDtos;
         }
         public Result VerwijderAfspraak(AfspraakId id) {
-            if (!_afspraakRepository.Delete(id)) {
+            if (!_afspraakRepo.Delete(id)) {
                 return Result.Failure(Error.Create("Afspraak id werd niet terug gevonden."));
             }
 
@@ -33,7 +33,7 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
         }
 
         public Result<AfspraakDto> VoegAfspraakToe(Afspraak newAfspraak) {
-            bool result = _afspraakRepository.Insert(newAfspraak);
+            bool result = _afspraakRepo.Insert(newAfspraak);
 
             if (!result) {
                 return Result<AfspraakDto>.Failure(Error.Create("De insert kon niet worden uitgevoerd"));
