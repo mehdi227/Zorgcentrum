@@ -1,4 +1,5 @@
-﻿using ZorgcentrumSln.ApplicationServicesProject.Dtos;
+﻿using System.Reflection.Metadata.Ecma335;
+using ZorgcentrumSln.ApplicationServicesProject.Dtos;
 using ZorgcentrumSln.ApplicationServicesProject.Factories;
 using ZorgcentrumSln.BL.Afspraken;
 using ZorgcentrumSln.BL.Interfaces;
@@ -43,12 +44,106 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
             return Result.Succes();
         }
 
-        public Result UpdateAfspraak(Afspraak afspraak) {
-            if (!_afspraakRepo.Update(afspraak)) {
-                return Result.Failure(Error.Create("Afspraak kon niet worden aangepast."));
+        public Result<AfspraakDto> UpdateConsultatie(
+            AfspraakId id,
+            DateTime datumTijdStart,
+            int duurMin,
+            AfdelingId afdelingID,
+            RijksRegisterNr patientRRN,
+            RizivNr artsRizivNr) {
+            Afspraak? bestaandAfspraak = _afspraakRepo.GetById(id);
+
+            if (bestaandAfspraak is not Consultatie) {
+                return Result<AfspraakDto>.Failure(
+                    Error.Create("Consultatie niet gevonden"));
             }
 
-            return Result.Succes();
+            Result<Consultatie> result =
+                Consultatie.Create(
+                    id,
+                    datumTijdStart,
+                    duurMin,
+                    afdelingID,
+                    patientRRN,
+                    artsRizivNr);
+
+            if (result.IsFailure) {
+                return Result<AfspraakDto>.Failure(result.Errors);
+            }
+
+            _afspraakRepo.Update(result.Value!);
+
+            return Result<AfspraakDto>.Succes(
+                AfspraakDtoFactory.CreateAfspraakDto(result.Value!));
+        }
+        public Result<AfspraakDto> UpdateOperatie(
+            AfspraakId id,
+            DateTime datumTijdStart,
+            int duurMin,
+            AfdelingId afdelingID,
+            RijksRegisterNr patientRRN,
+            RizivNr artsRizivNr,
+            string beschrijving) {
+            Afspraak? bestaandafspraak = _afspraakRepo.GetById(id);
+
+            if (bestaandafspraak is not Operatie) {
+                return Result<AfspraakDto>.Failure(
+                    Error.Create("Operatie niet gevonden"));
+            }
+
+            Result<Operatie> result =
+                Operatie.Create(
+                    id,
+                    datumTijdStart,
+                    duurMin,
+                    afdelingID,
+                    patientRRN,
+                    artsRizivNr,
+                    beschrijving);
+
+            if (result.IsFailure) {
+                return Result<AfspraakDto>.Failure(result.Errors);
+            }
+
+            _afspraakRepo.Update(result.Value!);
+
+            return Result<AfspraakDto>.Succes(
+                AfspraakDtoFactory.CreateAfspraakDto(result.Value!));
+        }
+        public Result<AfspraakDto> UpdateControle(
+            AfspraakId id,
+            DateTime datumTijdStart,
+            int duurMin,
+            AfdelingId afdelingID,
+            RijksRegisterNr patientRRN,
+            RizivNr artsRizivNr,
+            AfspraakId referentieAfspraakID
+            ) {
+            Afspraak? bestaandAfspraak = _afspraakRepo.GetById(id);
+
+            if (bestaandAfspraak is not Controle) {
+                return Result<AfspraakDto>.Failure(
+                    Error.Create("Controle niet gevonden"));
+            }
+
+            Result<Controle> result =
+                Controle.Create(
+                    id,
+                    datumTijdStart,
+                    duurMin,
+                    afdelingID,
+                    patientRRN,
+                    artsRizivNr,
+                    referentieAfspraakID);
+
+            if (result.IsFailure) {
+                return Result<AfspraakDto>.Failure(result.Errors);
+            }
+
+            _afspraakRepo.Update(result.Value!);
+
+            return Result<AfspraakDto>.Succes(
+                AfspraakDtoFactory.CreateAfspraakDto(result.Value!));
         }
 
         public Result<AfspraakDto> AddConsultatie(
