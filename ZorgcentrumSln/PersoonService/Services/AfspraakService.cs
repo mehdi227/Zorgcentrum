@@ -51,14 +51,86 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
             return Result.Succes();
         }
 
-        public Result<AfspraakDto> InsertAfspraak(Afspraak newAfspraak) {
-            bool result = _afspraakRepo.Insert(newAfspraak);
+        public Result<AfspraakDto> AddConsultatie(
+            AfspraakId id,
+            DateTime datumTijdStart,
+            int duurMin,
+            AfdelingId afdelingID,
+            RijksRegisterNr patientRRN,
+            RizivNr artsRizivNr) {
+            Result<Consultatie> createConsultatieResult = 
+                Consultatie.Create(
+                    id,
+                    datumTijdStart,
+                    duurMin,
+                    afdelingID,
+                    patientRRN,
+                    artsRizivNr);
 
-            if (!result) {
-                return Result<AfspraakDto>.Failure(Error.Create("De insert kon niet worden uitgevoerd"));
+            if (createConsultatieResult.IsFailure) {
+                return Result<AfspraakDto>.Failure(createConsultatieResult.Errors);
             }
 
-            return Result<AfspraakDto>.Succes(AfspraakDtoFactory.CreateAfspraakDto(newAfspraak));
+            _afspraakRepo.Insert(createConsultatieResult.Value!);
+
+            return Result<AfspraakDto>.Succes(
+                AfspraakDtoFactory.CreateAfspraakDto(createConsultatieResult.Value!));
+        }
+
+        public Result<AfspraakDto> AddOperatie(
+            AfspraakId id,
+            DateTime datumTijdStart,
+            int duurMin,
+            AfdelingId afdelingID,
+            RijksRegisterNr patientRRN,
+            RizivNr artsRizivNr,
+            string beschrijving) {
+            Result<Operatie> createOperatieResult =
+                Operatie.Create(
+                    id,
+                    datumTijdStart,
+                    duurMin,
+                    afdelingID,
+                    patientRRN,
+                    artsRizivNr,
+                    beschrijving);
+
+            if (createOperatieResult.IsFailure) {
+                return Result<AfspraakDto>.Failure(createOperatieResult.Errors);
+            }
+
+            _afspraakRepo.Insert(createOperatieResult.Value!);
+
+            return Result<AfspraakDto>.Succes(
+                AfspraakDtoFactory.CreateAfspraakDto(createOperatieResult.Value!));
+        }
+
+        public Result<AfspraakDto> AddControle(
+            AfspraakId id,
+            DateTime datumTijdStart,
+            int duurMin,
+            AfdelingId afdelingID,
+            RijksRegisterNr patientRRN,
+            RizivNr artsRizivNr,
+            AfspraakId referentieAfspraakID) {
+            Result<Controle> createControleResult =
+                Controle.Create(
+                    id,
+                    datumTijdStart,
+                    duurMin,
+                    afdelingID,
+                    patientRRN,
+                    artsRizivNr,
+                    referentieAfspraakID);
+
+            if (createControleResult.IsFailure) {
+                return Result<AfspraakDto>.Failure(createControleResult.Errors);
+            }
+
+            _afspraakRepo.Insert(createControleResult.Value!);
+
+            return Result<AfspraakDto>.Succes(
+                AfspraakDtoFactory.CreateAfspraakDto(createControleResult.Value!));
         }
 
         public IReadOnlyCollection<AfspraakDto> GetAfsprakenByAfdeling(AfdelingId id) {
