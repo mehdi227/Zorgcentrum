@@ -6,6 +6,7 @@ namespace ZorgcentrumSln.BL.Interfaces;
 public interface IAfspraakRepositoryReadOnly {
     Afspraak? GetById(AfspraakId id);
     IEnumerable<Afspraak> GetAll();
+    IEnumerable<Afspraak> GetByDepartment(AfdelingId id);
 }
 
 public interface IAfspraakRepository : IAfspraakRepositoryReadOnly {

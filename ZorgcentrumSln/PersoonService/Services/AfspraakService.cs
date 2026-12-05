@@ -60,5 +60,17 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
 
             return Result<AfspraakDto>.Succes(AfspraakDtoFactory.CreateAfspraakDto(newAfspraak));
         }
+
+        public IReadOnlyCollection<AfspraakDto> GetAfsprakenByAfdeling(AfdelingId id) {
+            IEnumerable<Afspraak> afsprakenByDepartment = _afspraakRepo.GetByDepartment(id);
+
+            List<AfspraakDto> afspraakDtos = new();
+
+            foreach (Afspraak a in afsprakenByDepartment) {
+                afspraakDtos.Add(AfspraakDtoFactory.CreateAfspraakDto(a));
+            }
+
+            return afspraakDtos;
+        }
     }
 }
