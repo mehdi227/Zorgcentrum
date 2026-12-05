@@ -72,5 +72,28 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
 
             return afspraakDtos;
         }
+
+        public IReadOnlyCollection<AfspraakDto> GetAfsprakenByArts(RizivNr rizivNr) {
+            IEnumerable<Afspraak> afsprakenByArts = _afspraakRepo.GetByArts(rizivNr);
+
+            List<AfspraakDto> afspraakDtos = new();
+
+            foreach (Afspraak a in afsprakenByArts) {
+                afspraakDtos.Add(AfspraakDtoFactory.CreateAfspraakDto(a));
+            }
+
+            return afspraakDtos;
+        }
+        public IReadOnlyCollection<AfspraakDto> GetAfsprakenByPatient(RijksRegisterNr rrn) {
+            IEnumerable<Afspraak> afsprakenByPatient = _afspraakRepo.GetByPatient(rrn);
+
+            List<AfspraakDto> afspraakDtos = new();
+
+            foreach (Afspraak a in afsprakenByPatient) {
+                afspraakDtos.Add(AfspraakDtoFactory.CreateAfspraakDto(a));
+            }
+
+            return afspraakDtos;
+        }
     }
 }

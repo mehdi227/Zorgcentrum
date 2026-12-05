@@ -7,6 +7,8 @@ public interface IAfspraakRepositoryReadOnly {
     Afspraak? GetById(AfspraakId id);
     IEnumerable<Afspraak> GetAll();
     IEnumerable<Afspraak> GetByDepartment(AfdelingId id);
+    IEnumerable<Afspraak> GetByArts(RizivNr rizivNr);
+    IEnumerable<Afspraak> GetByPatient(RijksRegisterNr rrn);
 }
 
 public interface IAfspraakRepository : IAfspraakRepositoryReadOnly {

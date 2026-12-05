@@ -52,8 +52,16 @@ namespace ZorgcentrumSln.Infrastructuur.PersistentieHardcoded {
 
             return _afspraken.Remove(oldAfspraak);
         }
-        public IEnumerable<Afspraak?> GetByDepartment(AfdelingId id) {
+        public IEnumerable<Afspraak> GetByDepartment(AfdelingId id) {
             return _afspraken.Where(a => a.AfdelingID == id);
+        }
+
+        public IEnumerable<Afspraak> GetByArts(RizivNr rizivNr) {
+            return _afspraken.Where(a => a.ArtsRizivNr == rizivNr);
+        }
+
+        public IEnumerable<Afspraak> GetByPatient(RijksRegisterNr rrn) {
+            return _afspraken.Where(a => a.PatientRrn == rrn);
         }
     }
 }
