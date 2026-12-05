@@ -7,13 +7,13 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
 namespace ZorgcentrumSln.ApplicationServicesProject.Services {
     public class AfspraakService {
+        //dependancy injection
         private IAfspraakRepository _afspraakRepo;
-
-
+        //constructor
         public AfspraakService(IAfspraakRepository afspraakRepo) {
             _afspraakRepo = afspraakRepo;
         }
-        public IReadOnlyCollection<AfspraakDto> GeefBeschikbareAfspraken() {
+        public IReadOnlyCollection<AfspraakDto> GetAllAfspraken() {
             IEnumerable<Afspraak> afspraken = _afspraakRepo.GetAll();
 
             List<AfspraakDto> afspraakDtos = new();
@@ -24,7 +24,18 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
 
             return afspraakDtos;
         }
-        public Result VerwijderAfspraak(AfspraakId id) {
+
+        public Result<AfspraakDto> GetAfspraakById(AfspraakId id) {
+            Afspraak? afspraak = _afspraakRepo.GetById(id);
+
+            if (afspraak == null) {
+                return Result<AfspraakDto>.Failure(Error.Create("Afspraak werd niet terug gevonden."));
+            }
+
+            return Result<AfspraakDto>.Succes(AfspraakDtoFactory.CreateAfspraakDto(afspraak));
+        }
+
+        public Result DeleteAfspraak(AfspraakId id) {
             if (!_afspraakRepo.Delete(id)) {
                 return Result.Failure(Error.Create("Afspraak id werd niet terug gevonden."));
             }
@@ -32,7 +43,15 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
             return Result.Succes();
         }
 
-        public Result<AfspraakDto> VoegAfspraakToe(Afspraak newAfspraak) {
+        public Result UpdateAfspraak(Afspraak afspraak) {
+            if (!_afspraakRepo.Update(afspraak)) {
+                return Result.Failure(Error.Create("Afspraak kon niet worden aangepast."));
+            }
+
+            return Result.Succes();
+        }
+
+        public Result<AfspraakDto> InsertAfspraak(Afspraak newAfspraak) {
             bool result = _afspraakRepo.Insert(newAfspraak);
 
             if (!result) {
