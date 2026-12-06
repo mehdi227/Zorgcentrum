@@ -1,7 +1,7 @@
 ﻿using ZorgcentrumSln.Buildingblocks.Results;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.BL.Afspraken;
+namespace ZorgcentrumSln.Domain.Afspraken;
 
 public class Operatie : Afspraak {
     public string Beschrijving { get; }

@@ -1,7 +1,7 @@
 ﻿using ZorgcentrumSln.Buildingblocks.Results;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.BL.Afspraken;
+namespace ZorgcentrumSln.Domain.Afspraken;
 //TODO: maak van deze klasse een entiteit en gebruik aggregaat
 public abstract class Afspraak {
     protected Afspraak(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr) {

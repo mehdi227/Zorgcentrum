@@ -1,7 +1,7 @@
 ﻿using ZorgcentrumSln.Buildingblocks.Results;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.BL.Afspraken {
+namespace ZorgcentrumSln.Domain.Afspraken {
     public class Consultatie : Afspraak {
         public Consultatie(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr)
             : base(id, datumTijdStart, duurMin, afdelingId, patientRrn, artsRizivNr) {

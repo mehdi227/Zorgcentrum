@@ -2,7 +2,7 @@
 using ZorgcentrumSln.BL.Personen;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.Infrastructuur.PersistentieHardcoded {
+namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
     public class PatientRepository : IPatientRepository {
         private HashSet<Patient> _patienten = new() {
 

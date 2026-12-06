@@ -1,5 +1,5 @@
 ﻿using ZorgcentrumSln.ApplicationServicesProject.Dtos;
-using ZorgcentrumSln.BL.Personen;
+using ZorgcentrumSln.Domain.Personen;
 
 namespace ZorgcentrumSln.ApplicationServicesProject.Factories {
     internal static class PersoonDtoFactory {

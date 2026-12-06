@@ -1,8 +1,9 @@
-﻿using ZorgcentrumSln.BL.Interfaces;
-using ZorgcentrumSln.BL.Personen;
+﻿using ZorgcentrumSln.Domain.Interfaces;
+using ZorgcentrumSln.Domain.Personen;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.Infrastructuur.PersistentieHardcoded {
+
+namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
     public class ArtsRepository : IArtsRepository {
         private HashSet<Arts> _artsen = new() {
 

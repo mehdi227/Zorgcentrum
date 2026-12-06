@@ -1,10 +1,10 @@
 ﻿using System.Reflection.Metadata.Ecma335;
 using ZorgcentrumSln.ApplicationServicesProject.Dtos;
 using ZorgcentrumSln.ApplicationServicesProject.Factories;
-using ZorgcentrumSln.BL.Afspraken;
-using ZorgcentrumSln.BL.Interfaces;
 using ZorgcentrumSln.Buildingblocks.Results;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
+using ZorgcentrumSln.Domain.Afspraken;
+using ZorgcentrumSln.Domain.Interfaces;
 
 namespace ZorgcentrumSln.ApplicationServicesProject.Services {
     public class AfspraakService {
@@ -35,6 +35,8 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
 
             return Result<AfspraakDto>.Succes(AfspraakDtoFactory.CreateAfspraakDto(afspraak));
         }
+
+        //hier onder staat alle admin functionaliteit
 
         public Result DeleteAfspraak(AfspraakId id) {
             if (!_afspraakRepo.Delete(id)) {
@@ -227,6 +229,8 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
             return Result<AfspraakDto>.Succes(
                 AfspraakDtoFactory.CreateAfspraakDto(createControleResult.Value!));
         }
+
+        //hier onder staat alle filter functionaliteit
 
         public IReadOnlyCollection<AfspraakDto> GetAfsprakenByAfdeling(AfdelingId id) {
             IEnumerable<Afspraak> afsprakenByDepartment = _afspraakRepo.GetByDepartment(id);

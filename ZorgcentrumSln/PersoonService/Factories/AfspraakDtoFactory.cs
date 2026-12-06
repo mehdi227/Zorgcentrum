@@ -1,5 +1,5 @@
 ﻿using ZorgcentrumSln.ApplicationServicesProject.Dtos;
-using ZorgcentrumSln.BL.Afspraken;
+using ZorgcentrumSln.Domain.Afspraken;
 
 namespace ZorgcentrumSln.ApplicationServicesProject.Factories {
     internal class AfspraakDtoFactory {

@@ -1,6 +1,6 @@
 ﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.BL.Zorgcentrums;
+namespace ZorgcentrumSln.Domain.Zorgcentrums;
 
 public class Zorgcentrum {
     public Zorgcentrum() { }

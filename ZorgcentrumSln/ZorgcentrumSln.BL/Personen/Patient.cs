@@ -1,7 +1,7 @@
 ﻿using ZorgcentrumSln.Buildingblocks.Results;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.BL.Personen;
+namespace ZorgcentrumSln.Domain.Personen;
 
 public class Patient : Persoon {
 

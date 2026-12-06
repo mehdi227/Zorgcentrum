@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ZorgcentrumSln.BL\ZorgcentrumSln.BL.csproj" />
+    <ProjectReference Include="..\ZorgcentrumSln.BL\ZorgcentrumSln.Domain.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,8 +1,6 @@
-﻿using ZorgcentrumSln.BL.Afspraken;
-using ZorgcentrumSln.BL.Interfaces;
-using ZorgcentrumSln.Buildingblocks.ValueObjects;
+﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.Infrastructuur.PersistentieHardcoded {
+namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
     public class AfspraakRepository : IAfspraakRepository {
         private HashSet<Afspraak> _afspraken = new() {
 

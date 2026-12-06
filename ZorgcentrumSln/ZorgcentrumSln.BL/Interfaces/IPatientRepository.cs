@@ -1,7 +1,7 @@
-﻿using ZorgcentrumSln.BL.Personen;
-using ZorgcentrumSln.Buildingblocks.ValueObjects;
+﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
+using ZorgcentrumSln.Domain.Personen;
 
-namespace ZorgcentrumSln.BL.Interfaces;
+namespace ZorgcentrumSln.Domain.Interfaces;
 
 public interface IPatientReposityReadOnly {
     Patient? GetById(PersoonId id);

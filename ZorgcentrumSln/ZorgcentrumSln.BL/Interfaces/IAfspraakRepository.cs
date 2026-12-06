@@ -1,7 +1,7 @@
-﻿using ZorgcentrumSln.BL.Afspraken;
-using ZorgcentrumSln.Buildingblocks.ValueObjects;
+﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
+using ZorgcentrumSln.Domain.Afspraken;
 
-namespace ZorgcentrumSln.BL.Interfaces;
+namespace ZorgcentrumSln.Domain.Interfaces;
 
 public interface IAfspraakRepositoryReadOnly {
     Afspraak? GetById(AfspraakId id);

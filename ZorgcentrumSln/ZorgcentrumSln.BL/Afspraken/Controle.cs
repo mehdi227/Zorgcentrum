@@ -1,7 +1,7 @@
 ﻿using ZorgcentrumSln.Buildingblocks.Results;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.BL.Afspraken;
+namespace ZorgcentrumSln.Domain.Afspraken;
 
 public class Controle : Afspraak {
     public Controle(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr, AfspraakId referentieAfspraakId)

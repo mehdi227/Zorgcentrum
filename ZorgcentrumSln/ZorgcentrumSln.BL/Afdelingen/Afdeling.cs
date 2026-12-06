@@ -1,9 +1,9 @@
-﻿using ZorgcentrumSln.BL.Afspraken;
-using ZorgcentrumSln.Buildingblocks.Results;
+﻿using ZorgcentrumSln.Buildingblocks.Results;
 
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
+using ZorgcentrumSln.Domain.Afspraken;
 
-namespace ZorgcentrumSln.BL.Afdelingen;
+namespace ZorgcentrumSln.Domain.Afdelingen;
 
 public class Afdeling {
     public AfdelingId Id { get; }
