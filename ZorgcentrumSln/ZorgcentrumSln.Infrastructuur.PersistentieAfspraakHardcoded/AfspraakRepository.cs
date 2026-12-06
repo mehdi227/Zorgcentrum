@@ -63,5 +63,27 @@ namespace ZorgcentrumSln.Infrastructuur.PersistentieHardcoded {
         public IEnumerable<Afspraak> GetByPatient(RijksRegisterNr rrn) {
             return _afspraken.Where(a => a.PatientRrn == rrn);
         }
+        public IEnumerable<Afspraak> GetToday() {
+            DateTime vandaag = DateTime.Today;
+            DateTime morgen = vandaag.AddDays(1);
+
+            return _afspraken.Where(a => 
+            a.DatumTijdStart >= vandaag &&
+            a.DatumTijdStart < morgen);
+        }
+
+        public IEnumerable<Afspraak> GetInFuture() {
+            return _afspraken.Where(a => a.DatumTijdStart > DateTime.Now);
+        }
+
+        public IEnumerable<Afspraak> GetInPast() {
+            return _afspraken.Where(a => a.DatumTijdStart < DateTime.Now);
+        }
+
+        public IEnumerable<Afspraak> GetBetweenDates(DateOnly startDatum, DateOnly eindDatum) {
+            return _afspraken.Where(a => 
+            DateOnly.FromDateTime(a.DatumTijdStart) >= startDatum &&
+            DateOnly.FromDateTime(a.DatumTijdStart) <= eindDatum);
+        }
     }
 }

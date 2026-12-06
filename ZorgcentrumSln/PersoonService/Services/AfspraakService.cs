@@ -8,7 +8,7 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
 namespace ZorgcentrumSln.ApplicationServicesProject.Services {
     public class AfspraakService {
-        //dependancy injection
+        //dependancy injection + interface
         private IAfspraakRepository _afspraakRepo;
         //constructor
         public AfspraakService(IAfspraakRepository afspraakRepo) {
@@ -262,5 +262,50 @@ namespace ZorgcentrumSln.ApplicationServicesProject.Services {
 
             return afspraakDtos;
         }
+        public IReadOnlyCollection<AfspraakDto> GetAfsprakenToday() {
+            IEnumerable<Afspraak> afsprakenToday = _afspraakRepo.GetToday();
+
+            List<AfspraakDto> afspraakDtos = new();
+
+            foreach (Afspraak a in afsprakenToday) {
+                afspraakDtos.Add(AfspraakDtoFactory.CreateAfspraakDto(a));
+            }
+
+            return afspraakDtos;
+        }
+        public IReadOnlyCollection<AfspraakDto> GetAfsprakenInFuture() {
+            IEnumerable<Afspraak> afsprakenInFuture = _afspraakRepo.GetInFuture();
+
+            List<AfspraakDto> afspraakDtos = new();
+
+            foreach (Afspraak a in afsprakenInFuture) {
+                afspraakDtos.Add(AfspraakDtoFactory.CreateAfspraakDto(a));
+            }
+
+            return afspraakDtos;
+        }
+        public IReadOnlyCollection<AfspraakDto> GetAfsprakenInPast() {
+            IEnumerable<Afspraak> afsprakenInPast = _afspraakRepo.GetInPast();
+
+            List<AfspraakDto> afspraakDtos = new();
+
+            foreach (Afspraak a in afsprakenInPast) {
+                afspraakDtos.Add(AfspraakDtoFactory.CreateAfspraakDto(a));
+            }
+
+            return afspraakDtos;
+        }
+        public IReadOnlyCollection<AfspraakDto> GetAfsprakenBetweenDates(DateOnly startDatum, DateOnly eindDatum) {
+            IEnumerable<Afspraak> afsprakenBetweenDates = _afspraakRepo.GetBetweenDates(startDatum, eindDatum);
+
+            List<AfspraakDto> afspraakDtos = new();
+
+            foreach (Afspraak a in afsprakenBetweenDates) {
+                afspraakDtos.Add(AfspraakDtoFactory.CreateAfspraakDto(a));
+            }
+
+            return afspraakDtos;
+        }
+        
     }
 }
