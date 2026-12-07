@@ -15,8 +15,8 @@
     <Project Path="ZorgcentrumSln.Domain/ZorgcentrumSln.Domain.csproj" />
   </Folder>
   <Folder Name="/04 Infrastructuur/">
+    <Project Path="ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory/ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory.csproj" />
     <Project Path="ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory/ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory.csproj" Id="244a2d74-c9dc-44d1-b380-dc4186df8465" />
-    <Project Path="ZorgcentrumSln.Infrastructuur.PersistentieAfspraakHardcoded/ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory.csproj" Id="18926416-9b8e-4997-9526-8cc08f2aafb3" />
   </Folder>
   <Folder Name="/05 xUnit Tests/">
     <Project Path="ZorgcentrumSln.ApplicationServices/ZorgcentrumSln.ApplicationServices.UT.csproj" Id="95429bc1-f0f6-4b00-a8ab-ff233f45e33a" />
