@@ -3,7 +3,7 @@
     <Project Path="ZorgcentrumSln.Buildingblocks/ZorgcentrumSln.Buildingblocks.csproj" />
   </Folder>
   <Folder Name="/01 Presentatie/">
-    <Project Path="WelcomeAndModeSelection/ZorgcentrumSln.Presentatie.csproj" Id="549bfc77-cf55-4365-bdb0-558df6945fc3" />
+    <Project Path="ZorgcentrumSln.Presentatie/ZorgcentrumSln.Presentatie.csproj" />
   </Folder>
   <Folder Name="/01 Presentatie/AfspraakImportAppCui/" />
   <Folder Name="/01 Presentatie/ArtsImportAppCui/" />
@@ -15,12 +15,15 @@
     <Project Path="ZorgcentrumSln.Domain/ZorgcentrumSln.Domain.csproj" />
   </Folder>
   <Folder Name="/04 Infrastructuur/">
+    <Project Path="ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory/ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory.csproj" Id="62614870-6697-4b24-b46b-daec265f7310" />
     <Project Path="ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory/ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory.csproj" />
     <Project Path="ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory/ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory.csproj" Id="244a2d74-c9dc-44d1-b380-dc4186df8465" />
   </Folder>
   <Folder Name="/05 xUnit Tests/">
     <Project Path="ZorgcentrumSln.ApplicationServices/ZorgcentrumSln.ApplicationServices.UT.csproj" Id="95429bc1-f0f6-4b00-a8ab-ff233f45e33a" />
-    <Project Path="ZorgcentrumSln.BL.xUnitTestProject/ZorgcentrumSln.Domein.UT.csproj" />
+    <Project Path="ZorgcentrumSln.BL.xUnitTestProject/ZorgcentrumSln.Domein.UT.csproj">
+      <BuildDependency Project="ZorgcentrumSln.Domain/ZorgcentrumSln.Domain.csproj" />
+    </Project>
     <Project Path="ZorgcentrumSln.BuildingBlocks.UT/ZorgcentrumSln.BuildingBlocks.UT.csproj" Id="29fd0b98-b9cd-4c84-adcf-8804fb42c056" />
     <Project Path="ZorgcentrumSln.Infrastructuur/ZorgcentrumSln.Infrastructuur.UT.csproj" Id="95473cc7-6827-4eb2-b03d-419521ccbb1e" />
   </Folder>

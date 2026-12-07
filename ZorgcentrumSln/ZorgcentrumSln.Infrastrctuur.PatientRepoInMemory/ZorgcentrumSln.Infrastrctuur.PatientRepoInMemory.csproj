@@ -6,4 +6,8 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ZorgcentrumSln.Domain\ZorgcentrumSln.Domain.csproj" />
+  </ItemGroup>
+
 </Project>
