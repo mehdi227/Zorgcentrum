@@ -1,4 +1,6 @@
 ﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
+using ZorgcentrumSln.Domain.Interfaces;
+using ZorgcentrumSln.Domain.Afspraken;
 
 namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
     public class AfspraakRepository : IAfspraakRepository {

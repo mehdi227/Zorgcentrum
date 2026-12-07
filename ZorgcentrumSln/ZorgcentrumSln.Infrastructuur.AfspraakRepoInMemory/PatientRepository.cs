@@ -1,5 +1,5 @@
-﻿using ZorgcentrumSln.BL.Interfaces;
-using ZorgcentrumSln.BL.Personen;
+﻿using ZorgcentrumSln.Domain.Interfaces;
+using ZorgcentrumSln.Domain.Personen;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
 namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {

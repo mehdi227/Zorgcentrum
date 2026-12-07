@@ -3,16 +3,16 @@
     <Project Path="ZorgcentrumSln.Buildingblocks/ZorgcentrumSln.Buildingblocks.csproj" />
   </Folder>
   <Folder Name="/01 Presentatie/">
-    <Project Path="WelcomeAndModeSelection/WelcomeAndModeSelection.csproj" Id="549bfc77-cf55-4365-bdb0-558df6945fc3" />
+    <Project Path="WelcomeAndModeSelection/ZorgcentrumSln.Presentatie.csproj" Id="549bfc77-cf55-4365-bdb0-558df6945fc3" />
   </Folder>
   <Folder Name="/01 Presentatie/AfspraakImportAppCui/" />
   <Folder Name="/01 Presentatie/ArtsImportAppCui/" />
   <Folder Name="/01 Presentatie/PatientImportAppCui/" />
   <Folder Name="/02 Application Services/">
-    <Project Path="PersoonService/ZorgcentrumSln.ApplicationServicesProject.csproj" Id="817bc18f-e6e8-4cd7-9dc2-efc70195e32b" />
+    <Project Path="AfspraakService/ZorgcentrumSln.ApplicationServices.csproj" />
   </Folder>
   <Folder Name="/03 Domain/">
-    <Project Path="ZorgcentrumSln.BL/ZorgcentrumSln.Domain.csproj" />
+    <Project Path="ZorgcentrumSln.Domain/ZorgcentrumSln.Domain.csproj" />
   </Folder>
   <Folder Name="/04 Infrastructuur/">
     <Project Path="ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory/ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory.csproj" Id="244a2d74-c9dc-44d1-b380-dc4186df8465" />

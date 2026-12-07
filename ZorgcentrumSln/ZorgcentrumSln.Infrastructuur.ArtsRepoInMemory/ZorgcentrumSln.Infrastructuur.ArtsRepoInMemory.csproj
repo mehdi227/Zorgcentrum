@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\ZorgcentrumSln.BL\ZorgcentrumSln.Domain.csproj" />
+    <ProjectReference Include="..\ZorgcentrumSln.Domain\ZorgcentrumSln.Domain.csproj" />
   </ItemGroup>
 
 </Project>
