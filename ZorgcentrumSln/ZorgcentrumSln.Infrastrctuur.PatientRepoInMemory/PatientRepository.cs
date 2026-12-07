@@ -19,7 +19,7 @@ namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
 
             return patient;
         }
-        public IEnumerable<Patient?> GetAll() {
+        public IEnumerable<Patient> GetAll() {
             return _patienten;
         }
         public bool Insert(Patient? patient) {
@@ -28,7 +28,7 @@ namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
 
             return _patienten.Add(patient);
         }
-        public bool Update(Patient? patient) {
+        public bool Update(Patient patient) {
             Patient? oldPatient = GetById(patient.Id);
 
             if(oldPatient is null)
