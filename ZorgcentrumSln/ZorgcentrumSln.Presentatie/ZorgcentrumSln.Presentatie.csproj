@@ -9,7 +9,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\AfspraakService\ZorgcentrumSln.ApplicationServices.csproj" />
+    <ProjectReference Include="..\ZorgcentrumSln.ApplicationServices\ZorgcentrumSln.ApplicationServices.csproj" />
   </ItemGroup>
 
 </Project>
