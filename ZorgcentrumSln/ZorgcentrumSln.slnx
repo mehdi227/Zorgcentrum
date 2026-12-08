@@ -16,6 +16,7 @@
   </Folder>
   <Folder Name="/04 Infrastructuur/">
     <Project Path="ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory/ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory.csproj" Id="62614870-6697-4b24-b46b-daec265f7310" />
+    <Project Path="ZorgcentrumSln.Infrastructuur.AfspraakRepoDB/ZorgcentrumSln.Infrastructuur.AfspraakRepoDB.csproj" Id="7c03a78c-a0a2-44a6-845f-4ee974ce523b" />
     <Project Path="ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory/ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory.csproj" />
     <Project Path="ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory/ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory.csproj" Id="244a2d74-c9dc-44d1-b380-dc4186df8465" />
   </Folder>
