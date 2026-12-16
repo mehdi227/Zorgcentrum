@@ -1,7 +1,7 @@
-﻿using ZorgcentrumSln.ApplicationServicesProject.Dtos;
+﻿using ZorgcentrumSln.ApplicationServices.Dtos;
 using ZorgcentrumSln.Domain.Afspraken;
 
-namespace ZorgcentrumSln.ApplicationServicesProject.Factories {
+namespace ZorgcentrumSln.ApplicationServices.Factories {
     internal class AfspraakDtoFactory {
         public static AfspraakDto CreateAfspraakDto(Afspraak a) {
             return a switch {

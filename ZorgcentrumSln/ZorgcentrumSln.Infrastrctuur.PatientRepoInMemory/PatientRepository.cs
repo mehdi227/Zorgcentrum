@@ -1,8 +1,9 @@
 ﻿using ZorgcentrumSln.Domain.Interfaces;
 using ZorgcentrumSln.Domain.Personen;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
+using ZorgcentrumSln.Buildingblocks.Exceptions;
 
-namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
+namespace ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory {
     public class PatientRepository : IPatientRepository {
         private HashSet<Patient> _patienten = new() {
 
@@ -22,30 +23,28 @@ namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
         public IEnumerable<Patient> GetAll() {
             return _patienten;
         }
-        public bool Insert(Patient? patient) {
+        public void Insert(Patient? patient) {
             if (patient is null)
                 throw new ArgumentNullException();
 
-            return _patienten.Add(patient);
+            _patienten.Add(patient);
         }
-        public bool Update(Patient patient) {
+        public void Update(Patient patient) {
             Patient? oldPatient = GetById(patient.Id);
 
-            if(oldPatient is null)
-                return false;
+            if (oldPatient is null)
+                throw new InfrastructuurException("Fout bij updaten patient");
 
             Delete(patient.Id);
             Insert(patient);
-
-            return true;
         }
-        public bool Delete(PersoonId id) {
+        public void Delete(PersoonId id) {
             Patient? oldPatient = GetById(id);
 
             if (oldPatient is null)
-                return false;
+                throw new InfrastructuurException("Fout bij deleten patient");
 
-            return _patienten.Remove(oldPatient);
+            _patienten.Remove(oldPatient);
         }
     }
 }

@@ -1,7 +1,8 @@
 ﻿using System.Collections.ObjectModel;
 using System.Windows;
-using ZorgcentrumSln.ApplicationServicesProject.Dtos;
-using ZorgcentrumSln.ApplicationServicesProject.Services;
+using ZorgcentrumSln.ApplicationServices.Dtos;
+using ZorgcentrumSln.ApplicationServices.Services;
+using ZorgcentrumSln.Presentatie;
 
 namespace WelcomeAndModeSelection;
 

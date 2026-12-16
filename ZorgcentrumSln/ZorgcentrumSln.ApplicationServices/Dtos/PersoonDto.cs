@@ -1,6 +1,6 @@
 ﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.ApplicationServicesProject.Dtos;
+namespace ZorgcentrumSln.ApplicationServices.Dtos;
 
 public record PersoonDto(PersoonId id, RijksRegisterNr rrn, DateOnly birthdate, string naam, string voornaam);
 

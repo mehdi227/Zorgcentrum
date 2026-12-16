@@ -1,5 +1,6 @@
 ﻿using System.Windows;
-using ZorgcentrumSln.ApplicationServicesProject.Services;
+using ZorgcentrumSln.ApplicationServices.Services;
+using ZorgcentrumSln.Presentatie;
 
 
 namespace WelcomeAndModeSelection;

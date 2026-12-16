@@ -1,4 +1,5 @@
-﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
+﻿using ZorgcentrumSln.Buildingblocks.Exceptions;
+using ZorgcentrumSln.Buildingblocks.ValueObjects;
 using ZorgcentrumSln.Domain.Interfaces;
 using ZorgcentrumSln.Domain.Personen;
 
@@ -25,32 +26,30 @@ namespace ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory {
             return _artsen;
         }
 
-        public bool Insert(Arts? arts) {
+        public void Insert(Arts? arts) {
             if (arts is null)
-                throw new ArgumentNullException();
+                throw new InfrastructuurException();
 
-            return _artsen.Add(arts);
+            _artsen.Add(arts);
         }
 
-        public bool Update(Arts? arts) {
+        public void Update(Arts? arts) {
             Arts? oldArts = GetById(arts.Id);
 
             if (oldArts is null)
-                return false;
+                throw new InfrastructuurException();
 
             Delete(arts.Id);
             Insert(arts);
-
-            return true;
         }
 
-        public bool Delete(PersoonId id) {
+        public void Delete(PersoonId id) {
             Arts? oldArts = GetById(id);
 
             if (oldArts is null)
-                return false;
+                throw new InfrastructuurException();
 
-            return _artsen.Remove(oldArts);
+            _artsen.Remove(oldArts);
         }
     }
 }

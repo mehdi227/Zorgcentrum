@@ -1,4 +1,4 @@
-﻿namespace WelcomeAndModeSelection;
+﻿namespace ZorgcentrumSln.Presentatie;
 
 public enum UserMode {
     Admin,

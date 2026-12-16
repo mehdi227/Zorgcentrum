@@ -1,6 +1,6 @@
 ﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.ApplicationServicesProject.Dtos;
+namespace ZorgcentrumSln.ApplicationServices.Dtos;
 
 public record AfspraakDto(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr);
 public record ConsultatieDto(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr)

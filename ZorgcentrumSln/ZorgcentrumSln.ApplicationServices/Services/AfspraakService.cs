@@ -1,12 +1,12 @@
 ﻿using System.Reflection.Metadata.Ecma335;
-using ZorgcentrumSln.ApplicationServicesProject.Dtos;
-using ZorgcentrumSln.ApplicationServicesProject.Factories;
+using ZorgcentrumSln.ApplicationServices.Dtos;
+using ZorgcentrumSln.ApplicationServices.Factories;
 using ZorgcentrumSln.Buildingblocks.Results;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 using ZorgcentrumSln.Domain.Afspraken;
 using ZorgcentrumSln.Domain.Interfaces;
 
-namespace ZorgcentrumSln.ApplicationServicesProject.Services {
+namespace ZorgcentrumSln.ApplicationServices.Services {
     public class AfspraakService {
         //dependancy injection + interface
         private IAfspraakRepository _afspraakRepo;

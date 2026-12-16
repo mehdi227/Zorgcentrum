@@ -1,7 +1,7 @@
-﻿using ZorgcentrumSln.ApplicationServicesProject.Dtos;
+﻿using ZorgcentrumSln.ApplicationServices.Dtos;
 using ZorgcentrumSln.Domain.Personen;
 
-namespace ZorgcentrumSln.ApplicationServicesProject.Factories {
+namespace ZorgcentrumSln.ApplicationServices.Factories {
     internal static class PersoonDtoFactory {
         public static PersoonDto CreatePersoonDto(Persoon p) {
             return p switch {

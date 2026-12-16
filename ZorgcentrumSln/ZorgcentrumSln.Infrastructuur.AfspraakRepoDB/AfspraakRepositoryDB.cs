@@ -21,7 +21,7 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
             using SqlConnection connection = new(_connectionString);
 
             const string sql = @"
-                SELECT  a.AfspraakID,
+                SELECT  a.ID,
                     a.AfspraakType,
                     a.Datum,
                     a.Tijd,
@@ -39,13 +39,14 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
                 INNER JOIN Artsen ar
                     ON a.ArtsID = ar.ArtsID
                 LEFT JOIN Controles co
-                    ON a.AfspraakID = co.AfspraakID
+                    ON a.ID = co.AfspraakID
                 LEFT JOIN Operaties o
-                    ON a.AfspraakID = o.AfspraakID";
+                    ON a.ID = o.AfspraakID";
 
             //INNER JOIN Patienten om rrn van patient te krijgen met p.Rijks_Register_Nummer AS RijksRegisterNummerPatient
             //INNER JOIN Artsen om rizivNr van arts te krijgen met ar.Riziv_Nummer AS RizivNummerArts
-
+            //LEFT JOIN Controles om referentieafspraakID te krijgen met co.ReferentieAfspraakID
+            //LEFT JOIN Operaties om beschrijving te krijgen met o.Beschrijving
 
             using SqlCommand command = new(sql, connection);
 
@@ -65,47 +66,80 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
         }
     }
 
-    public bool Delete(AfspraakId id) {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<Afspraak> GetBetweenDates(DateOnly startDatum, DateOnly eindDatum) {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<Afspraak> GetByArts(RizivNr rizivNr) {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<Afspraak> GetByDepartment(AfdelingId id) {
-        throw new NotImplementedException();
-    }
-
     public Afspraak? GetById(AfspraakId id) {
-        throw new NotImplementedException();
+        try {
+            using SqlConnection connection = new(_connectionString);
+
+            const string sql = @"
+                SELECT  a.ID,
+                        a.AfspraakType,
+                        a.Datum,
+                        a.Tijd,
+                        a.Duur,
+                        a.ArtsID,
+                        a.PatientID,
+                        a.AfdelingID
+                FROM Afspraken a
+                WHERE a.ID = @ID";
+
+            using SqlCommand command = new(sql, connection);
+
+            command.Parameters.AddWithValue("@ID", id.Value);
+
+            connection.Open();
+
+            using SqlDataReader reader = command.ExecuteReader();
+
+            if (!reader.Read())
+                return null;
+
+            return MapAfspraak(reader);
+        } catch (Exception ex) {
+            throw new InfrastructuurException("Fout bij ophalen van afspraak", ex);
+        }
     }
 
-    public IEnumerable<Afspraak> GetByPatient(RijksRegisterNr rrn) {
-        throw new NotImplementedException();
-    }
+    public void Insert(Afspraak afspraak) {
+        if (afspraak is null) {
+            throw new ArgumentNullException(nameof(afspraak));
+        }
 
-    public IEnumerable<Afspraak> GetInFuture() {
-        throw new NotImplementedException();
-    }
+        try {
+            using SqlConnection connection = new(_connectionString);
 
-    public IEnumerable<Afspraak> GetInPast() {
-        throw new NotImplementedException();
-    }
+            connection.Open();
 
-    public IEnumerable<Afspraak> GetToday() {
-        throw new NotImplementedException();
-    }
+            using SqlTransaction transaction = connection.BeginTransaction();
+            try {
+                InsertBasisAfspraak(afspraak, connection, transaction);
 
-    public bool Insert(Afspraak afspraak) {
-        throw new NotImplementedException();
+                switch (afspraak) {
+                    case Consultatie consultatie:
+                        InsertConsultatie(consultatie, connection, transaction);
+                        break;
+                    case Controle controle:
+                        InsertControle(controle, connection, transaction);
+                        break;
+                    case Operatie operatie:
+                        InsertOperatie(operatie, connection, transaction);
+                        break;
+                }
+
+                transaction.Commit();
+            } catch {
+                transaction.Rollback();
+                throw;
+            }
+        } catch (Exception ex) {
+            throw new InfrastructuurException("Fout bij toevoegen van afspraak", ex);
+        }
     }
 
     public bool Update(Afspraak afspraak) {
+        throw new NotImplementedException();
+    }
+
+    public bool Delete(AfspraakId id) {
         throw new NotImplementedException();
     }
 
@@ -232,7 +266,103 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
 
                 return createControleResult.Value!;
 
-            default: throw new NotImplementedException();
+            default: throw new NotImplementedException("Ongekend type afspraak uit de database");
         }
+    }
+
+    private static void InsertBasisAfspraak(
+        Afspraak afspraak,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+
+    private static void InsertControle(
+        Controle controle,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+    private static void InsertOperatie(
+        Operatie operatie,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+
+    private static void InsertConsultatie(
+        Consultatie consultatie,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+
+    private static void UpdateBasisAfspraak(
+        Afspraak afspraak,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+    private static void UpdateControle(
+        Controle controle,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+    private static void UpdateOperatie(
+        Operatie operatie,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+    private static void UpdateConsultatie(
+        Consultatie consultatie,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+
+    private static void DeleteBasisTabel(
+        AfspraakId id,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+
+    private static void DeleteSubTabellen(
+        AfspraakId id,
+        SqlConnection connection,
+        SqlTransaction transaction) {
+
+    }
+
+    public IEnumerable<Afspraak> GetBetweenDates(DateOnly startDatum, DateOnly eindDatum) {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Afspraak> GetByArts(RizivNr rizivNr) {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Afspraak> GetByDepartment(AfdelingId id) {
+        throw new NotImplementedException();
+    }
+
+
+
+    public IEnumerable<Afspraak> GetByPatient(RijksRegisterNr rrn) {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Afspraak> GetInFuture() {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Afspraak> GetInPast() {
+        throw new NotImplementedException();
+    }
+
+    public IEnumerable<Afspraak> GetToday() {
+        throw new NotImplementedException();
     }
 }

@@ -1,7 +1,7 @@
 ﻿using ZorgcentrumSln.Buildingblocks.Results;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-namespace ZorgcentrumSln.ApplicationServicesProject.Dtos {
+namespace ZorgcentrumSln.ApplicationServices.Dtos {
     public record ImportedAfspraakDto(Guid id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr);
     public record ImportedConsultatieDto(Guid id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr)
         : ImportedAfspraakDto(id, datumTijdStart, duurMin, afdelingId, patientRrn, artsRizivNr);
