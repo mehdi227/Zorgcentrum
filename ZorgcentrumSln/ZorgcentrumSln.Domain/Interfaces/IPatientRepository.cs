@@ -10,8 +10,8 @@ public interface IPatientReposityReadOnly {
 }
 
 public interface IPatientRepository : IPatientReposityReadOnly {
-    bool Insert(Patient patient);
-    bool Update(Patient patient);
-    bool Delete(PersoonId id);
+    void Insert(Patient patient);
+    void Update(Patient patient);
+    void Delete(PersoonId id);
 }
 

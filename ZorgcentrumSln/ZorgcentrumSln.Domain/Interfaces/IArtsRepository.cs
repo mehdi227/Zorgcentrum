@@ -10,7 +10,7 @@ public interface IArtsReposityReadOnly {
 }
 
 public interface IArtsRepository : IArtsReposityReadOnly {
-    bool Insert(Arts arts);
-    bool Update(Arts arts);
-    bool Delete(PersoonId id);
+    void Insert(Arts arts);
+    void Update(Arts arts);
+    void Delete(PersoonId id);
 }

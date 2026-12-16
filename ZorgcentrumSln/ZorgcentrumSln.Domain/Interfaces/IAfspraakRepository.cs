@@ -16,7 +16,7 @@ public interface IAfspraakRepositoryReadOnly {
 }
 
 public interface IAfspraakRepository : IAfspraakRepositoryReadOnly {
-    public bool Insert(Afspraak afspraak);
-    public bool Update(Afspraak afspraak);
-    public bool Delete(AfspraakId id);
+    public void Insert(Afspraak afspraak);
+    public void Update(Afspraak afspraak);
+    public void Delete(AfspraakId id);
 }

@@ -3,7 +3,7 @@
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 using ZorgcentrumSln.Domain.Afspraken;
 
-namespace ZorgcentrumSln.Domain.Afdelingen;
+namespace ZorgcentrumSln.Domain;
 
 public class Afdeling {
     public AfdelingId Id { get; }
