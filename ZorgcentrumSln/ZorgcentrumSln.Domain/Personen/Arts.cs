@@ -4,7 +4,7 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 namespace ZorgcentrumSln.Domain.Personen;
 
 public class Arts : Persoon {
-    ArtsId Id { get; }
+    public ArtsId Id { get; }
 
     public string Specialisatie { get; }
 

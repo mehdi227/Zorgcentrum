@@ -4,7 +4,7 @@ using ZorgcentrumSln.Domain.Personen;
 namespace ZorgcentrumSln.Domain.Interfaces;
 
 public interface IPatientReposityReadOnly {
-    Patient? GetById(PersoonId id);
+    Patient? GetById(PatientId id);
 
     IEnumerable<Patient> GetAll();
 }
@@ -12,6 +12,6 @@ public interface IPatientReposityReadOnly {
 public interface IPatientRepository : IPatientReposityReadOnly {
     void Insert(Patient patient);
     void Update(Patient patient);
-    void Delete(PersoonId id);
+    void Delete(PatientId id);
 }
 

@@ -4,7 +4,7 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 namespace ZorgcentrumSln.Domain.Personen;
 
 public class Patient : Persoon {
-    PatientId Id { get; }
+    public PatientId Id { get; }
 
     private Patient(PatientId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate)
         : base(rrn, naam, voornaam, birthdate) {
