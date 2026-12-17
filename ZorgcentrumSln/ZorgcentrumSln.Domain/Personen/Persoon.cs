@@ -5,22 +5,19 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 namespace ZorgcentrumSln.Domain.Personen;
 
 public abstract class Persoon {
-    protected Persoon(PersoonId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate) {
-        Id = id;
-        Rrn = rrn;
-        Naam = naam;
-        Voornaam = voornaam;
-        Birthdate = birthdate;
-    }
-
-    public PersoonId Id { get; }
-
     public RijksRegisterNr Rrn { get; }
     public DateOnly Birthdate { get; init; }
 
     public string Naam { get; }
 
     public string Voornaam { get; }
+
+    protected Persoon(RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate) {
+        Rrn = rrn;
+        Naam = naam;
+        Voornaam = voornaam;
+        Birthdate = birthdate;
+    }
 
     public static Result RrnBirthdateCorrelatieValid(string rrn, DateOnly birthdate) {
         string date = DateOnly.ParseExact(birthdate.ToString(), "yy-MM-dd", CultureInfo.InvariantCulture).ToString();
@@ -30,45 +27,41 @@ public abstract class Persoon {
         } else return Result.Failure(new Error("RijksregisterNummer komt niet overeen met de geboortedatum"));
     }
 
-    protected static Result<(String Naam, String Voornaam, RijksRegisterNr Rrn, PersoonId PersoonId, DateOnly birthdate)> GetValidationErrors(
-        PersoonId id, string naam, string voornaam, RijksRegisterNr rrn, DateOnly birthdate) {
-        //maak lege error lijst aan
+    protected static Result<(RijksRegisterNr Rrn, String Naam, String Voornaam, DateOnly birthdate)> GetValidationErrors(
+        RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate) {
         List<Error> errors = new();
-
-        //controleer geldigheid attributen met basis types op NULL
-        if (string.IsNullOrWhiteSpace(naam)) {
-            errors.Add(Error.Create("Naam mag niet leeg zijn"));
-        }
-        //controleergeldigheid attributen die valueobjecten  of entities gebruiken met de create methode
-        var createPersoonId = PersoonId.Create(id.Value);
-
-        if (createPersoonId.IsFailure) {
-            errors.AddRange(createPersoonId.Errors);
-        }
 
         var createRijksRegisterNummer = RijksRegisterNr.Create(rrn.Value);
 
         if (createRijksRegisterNummer.IsFailure) {
             errors.AddRange(createRijksRegisterNummer.Errors);
         }
-        //controleer of rijksregister
+
+
+        if (string.IsNullOrWhiteSpace(naam)) {
+            errors.Add(Error.Create("Naam mag niet leeg zijn"));
+        }
+
+        if (string.IsNullOrWhiteSpace(voornaam)) {
+            errors.Add(Error.Create("Voornaam mag niet leeg zijn"));
+        }
+
+        if (birthdate > DateOnly.FromDateTime(DateTime.Today)) {
+            errors.Add(Error.Create("Geboortedatum mag niet in de toekomst liggen"));
+        }
+
+        //controleer of rijksregister en geboortedatum juiste correlatie hebben
         var rrnValid = Persoon.RrnBirthdateCorrelatieValid(rrn.Value, birthdate);
         if (rrnValid.IsFailure) {
             errors.AddRange(rrnValid.Errors);
         }
+
         //als de error lijst niet leeg is dan return Result met errors
         if (errors.Any()) {
-            return Result<(String Naam, String Voornaam, RijksRegisterNr Rrn, PersoonId PersoonId, DateOnly Birthdate)>.Failure(errors);
+            return Result<(RijksRegisterNr Rrn, String Naam, String Voornaam, DateOnly Birthdate)>.Failure(errors);
         }
         //alles is goed verlopen er zijn geen errors dus return Result met Object
 
-        return Result<(String Naam, String Voornaam, RijksRegisterNr Rrn, PersoonId PersoonId, DateOnly Birthdate)>.Succes((naam, voornaam, createRijksRegisterNummer.Value!, createPersoonId.Value!, birthdate));
-    }
-    public override bool Equals(object? obj) {
-        return Equals(obj as Persoon);
-    }
-    public bool Equals(Persoon? other) {
-        return other is not null &&
-            this.Id == other.Id; //vergelijk op basis van de identiteit
+        return Result<(RijksRegisterNr Rrn, String Naam, String Voornaam, DateOnly Birthdate)>.Succes((rrn, naam, voornaam, birthdate));
     }
 }

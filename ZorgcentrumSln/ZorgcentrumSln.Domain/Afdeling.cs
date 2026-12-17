@@ -10,21 +10,22 @@ public class Afdeling {
     public string Naam { get; }
     public string Code { get; }
     public string Specialiteit { get; }
-    public ZorgcentrumId
+    public ZorgcentrumId ZorgcentrumId { get; }
 
-    public Afdeling(AfdelingId id, string naam, string code, string specialiteit) {
+    public Afdeling(AfdelingId id, string naam, string code, string specialiteit, ZorgcentrumId zorgcentrumId) {
         Id = id;
         Naam = naam;
         Code = code;
         Specialiteit = specialiteit;
+        ZorgcentrumId = zorgcentrumId;
     }
 
-    public static Result<Afdeling> Create(AfdelingId id, string naam, string code, string specialiteit) {
+    public static Result<Afdeling> Create(AfdelingId id, string naam, string code, string specialiteit, ZorgcentrumId zorgcentrumId) {
         List<Error> errors = new();
 
-        var createAfdelingId = AfdelingId.Create(id.Value);
-        if (createAfdelingId.IsFailure) {
-            errors.AddRange(createAfdelingId.Errors);
+        var createAfdelingIdResult = AfdelingId.Create(id.Value);
+        if (createAfdelingIdResult.IsFailure) {
+            errors.AddRange(createAfdelingIdResult.Errors);
         }
 
         if (string.IsNullOrWhiteSpace(naam)) {
@@ -39,11 +40,16 @@ public class Afdeling {
             errors.Add(Error.Create("specialiteit mag niet null of whitespace zijn."));
         }
 
+        var createZorgcentrumIdResult = ZorgcentrumId.Create(id.Value);
+        if (createZorgcentrumIdResult.IsFailure) {
+            errors.AddRange(createZorgcentrumIdResult.Errors);
+        }
+
         if (errors.Any()) {
             return Result<Afdeling>.Failure(errors);
         }
 
-        return Result<Afdeling>.Succes(new Afdeling(id, naam, code, specialiteit));
+        return Result<Afdeling>.Succes(new Afdeling(id, naam, code, specialiteit, zorgcentrumId));
     }
 
     private readonly HashSet<RijksRegisterNr> _ingeschrevenPatienten = new();
@@ -66,7 +72,7 @@ public class Afdeling {
         return Result.Succes();
     }
 
-    private readonly List<Afspraak> _afspraken = new();
+    private readonly HashSet<Afspraak> _afspraken = new();
     public IReadOnlyCollection<Afspraak> Afspraken => _afspraken.AsReadOnly();
     public Result VoegAfspraakToe(Afspraak afspraak) {
         List<Error> errors = new();
@@ -78,6 +84,7 @@ public class Afdeling {
         if (!IngeschrevenPatienten.Contains(afspraak.PatientRrn)) {
             errors.Add(new Error("De patient verbonden met deze afspraak is niet ingeschreven op deze afdeling."));
         }
+        //controle of de arts al een afspraak heeft op dat moment
         bool artsHeeftOverlap = Afspraken.Any(a =>
         a.ArtsRizivNr == afspraak.ArtsRizivNr &&
         Overlapt(a, afspraak));
@@ -86,6 +93,7 @@ public class Afdeling {
             errors.Add(Error.Create("De arts heeft al een afspraak op dit tijdstip."));
         }
 
+        //controle of de patient al een afspraak heeft op dat moment
         bool patientHeeftOverlap = Afspraken.Any(a =>
             a.PatientRrn == afspraak.PatientRrn &&
             Overlapt(a, afspraak));
@@ -94,6 +102,7 @@ public class Afdeling {
             errors.Add(Error.Create("De patiënt heeft al een afspraak op dit tijdstip."));
         }
 
+        //controle of patient al een afspraak had bij dezelfde arts op dezelfde dag
         bool patientHeeftAfspraakBijArts = Afspraken.Any(a =>
             a.PatientRrn == afspraak.PatientRrn &&
             a.ArtsRizivNr == afspraak.ArtsRizivNr &&
@@ -105,10 +114,11 @@ public class Afdeling {
 
         if (errors.Any()) {
             return Result.Failure(errors);
-        } else {
-            _afspraken.Add(afspraak);
-            return Result.Succes();
         }
+
+        _afspraken.Add(afspraak);
+
+        return Result.Succes();
     }
     private bool Overlapt(Afspraak afspraakA, Afspraak afspraakB) {
         DateTime eindeA = afspraakA.DatumTijdStart.AddMinutes(afspraakA.DuurMin);
@@ -116,5 +126,18 @@ public class Afdeling {
 
         return afspraakA.DatumTijdStart < eindeB &&
                afspraakB.DatumTijdStart < eindeA;
+    }
+
+    public override bool Equals(object? obj) {
+        return Equals(obj as Afdeling);
+    }
+
+    public bool Equals(Afdeling other) {
+        return other is not null &&
+            this.Id == other.Id;
+    }
+
+    public override int GetHashCode() {
+        throw new NotImplementedException();
     }
 }

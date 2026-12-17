@@ -5,25 +5,31 @@ namespace ZorgcentrumSln.Domain.Personen;
 
 public class Patient : Persoon {
 
-    private Patient(PersoonId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate)
-        : base(id, rrn, naam, voornaam, birthdate) {
+    private Patient(PatientId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate)
+        : base(rrn, naam, voornaam, birthdate) {
     }
 
-    public static Result<Patient> Create(PersoonId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate) {
-        //maak lege lijst van errors aan
+    public static Result<Patient> Create(PatientId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate) {
         List<Error> errors = new();
 
-        //vraag aan de persoon klasse of er fouten zijn voor de gemeenschappelijke properties
-        var patientResult = Patient.GetValidationErrors(id, naam, voornaam, rrn, birthdate);
+        var createPatientIdResult = PatientId.Create(id.Value);
 
-        if (patientResult.IsFailure) {
-            errors.AddRange(patientResult.Errors);
+        if (createPatientIdResult.IsFailure) {
+            errors.AddRange(createPatientIdResult.Errors);
+        }
+
+        //vraag aan de persoon klasse of er fouten zijn voor de gemeenschappelijke properties
+        var createCommonsResult = Persoon.GetValidationErrors(rrn, naam, voornaam, birthdate);
+
+        if (createCommonsResult.IsFailure) {
+            errors.AddRange(createCommonsResult.Errors);
         }
         //als er fouten zijn kan er geen Patient aangemaakt worden.
         if (errors.Any()) {
             //geef lijst van fouten terug
             return Result<Patient>.Failure(errors);
         }
+
         return Result<Patient>.Succes(new Patient(id, rrn, naam, voornaam, birthdate));
     }
 }

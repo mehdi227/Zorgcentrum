@@ -2,18 +2,9 @@
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
 namespace ZorgcentrumSln.Domain.Afspraken;
-//TODO: maak van deze klasse een entiteit en gebruik aggregaat
-public abstract class Afspraak {
-    protected Afspraak(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr) {
-        AfspraakID = id;
-        DatumTijdStart = datumTijdStart;
-        DuurMin = duurMin;
-        AfdelingID = afdelingId;
-        PatientRrn = patientRrn;
-        ArtsRizivNr = artsRizivNr;
-    }
 
-    public AfspraakId AfspraakID { get; }
+public abstract class Afspraak {
+    public AfspraakId Id { get; }
 
     public DateTime DatumTijdStart { get; }
 
@@ -23,9 +14,18 @@ public abstract class Afspraak {
 
     public RizivNr ArtsRizivNr { get; }
 
-    public AfdelingId AfdelingID { get; }
+    public AfdelingId AfdelingId { get; }
 
-    public static Result<(AfspraakId AfspraakID, DateTime DatumTijdStart, int DuurMin, RijksRegisterNr PatientRrn, RizivNr ArtsRizivNr, AfdelingId AfdelingID)> CreateCommons(
+    protected Afspraak(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr) {
+        Id = id;
+        DatumTijdStart = datumTijdStart;
+        DuurMin = duurMin;
+        AfdelingId = afdelingId;
+        PatientRrn = patientRrn;
+        ArtsRizivNr = artsRizivNr;
+    }
+
+    public static Result<(AfspraakId AfspraakID, DateTime DatumTijdStart, int DuurMin, RijksRegisterNr PatientRrn, RizivNr ArtsRizivNr, AfdelingId AfdelingID)> GetValidationErrors(
         AfspraakId afspraakId, DateTime datumTijdStart, int duurMin, RijksRegisterNr patientRrn, RizivNr artsRizivNr, AfdelingId afdelingId) {
 
         List<Error> errors = new();
@@ -59,9 +59,9 @@ public abstract class Afspraak {
     public override bool Equals(object? obj) {
         return Equals(obj as Afspraak);
     }
+
     public bool Equals(Afspraak? other) {
         return other is not null &&
-            this.AfspraakID == other.AfspraakID; //vergelijk op basis van de identiteit
+            this.Id == other.Id; //vergelijk op basis van de identiteit
     }
-
 }

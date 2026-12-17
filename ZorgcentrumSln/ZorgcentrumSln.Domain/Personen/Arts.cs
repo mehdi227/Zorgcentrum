@@ -17,20 +17,32 @@ public class Arts : Persoon {
         init { _rizivNr = value; }
     }
 
-    private Arts(PersoonId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate, string specialisatie, RizivNr rizivNr)
-        : base(id, rrn, naam, voornaam, birthdate) {
+    private Arts(ArtsId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate, string specialisatie, RizivNr rizivNr)
+        : base(rrn, naam, voornaam, birthdate) {
         _specialisatie = specialisatie;
         _rizivNr = rizivNr;
     }
 
-    public static Result<Arts> Create(PersoonId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate, string specialisatie, RizivNr rizivNr) {
-        //maak lege lijst aan
+    public static Result<Arts> Create(ArtsId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate, string specialisatie, RizivNr rizivNr) {
         List<Error> errors = new();
+
+        var createArtsIdResult = ArtsId.Create(id.Value);
+
+        if (createArtsIdResult.IsFailure) {
+            errors.AddRange(createArtsIdResult.Errors);
+        }
+
         //vraag aan de persoon klasse of er fouten zijn voor de gemeenschappelijke properties
-        var artsResult = Arts.GetValidationErrors(id, naam, voornaam, rrn, birthdate);
+        var artsResult = Persoon.GetValidationErrors(rrn, naam, voornaam, birthdate);
 
         if (artsResult.IsFailure) {
             errors.AddRange(artsResult.Errors);
+        }
+
+        var createRizivNrResult = RizivNr.Create(rizivNr.Value);
+
+        if (createRizivNrResult.IsFailure) {
+            errors.AddRange(createRizivNrResult.Errors);
         }
 
         if (errors.Any()) {
