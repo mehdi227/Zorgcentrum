@@ -1,6 +1,6 @@
 ﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
-using ZorgcentrumSln.Domain.Interfaces;
 using ZorgcentrumSln.Domain.Afspraken;
+using ZorgcentrumSln.Domain.Interfaces;
 
 namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
     public class AfspraakRepository : IAfspraakRepository {
@@ -12,7 +12,7 @@ namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
             Afspraak? afspraak = null;
 
             foreach (Afspraak a in _afspraken) {
-                if (a.AfspraakID == id) {
+                if (a.Id == id) {
                     afspraak = a;
                     break;
                 }
@@ -25,35 +25,33 @@ namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
             return _afspraken;
         }
 
-        public bool Insert(Afspraak? afspraak) {
+        public void Insert(Afspraak? afspraak) {
             if (afspraak is null)
                 throw new ArgumentNullException();
 
-            return _afspraken.Add(afspraak);
+            _afspraken.Add(afspraak);
         }
 
-        public bool Update(Afspraak? afspraak) {
-            Afspraak? oldAfspraak = GetById(afspraak.AfspraakID);
+        public void Update(Afspraak? afspraak) {
+            Afspraak? oldAfspraak = GetById(afspraak.Id);
 
             if (oldAfspraak is null)
-                return false;
+                throw new ArgumentNullException();
 
-            Delete(afspraak.AfspraakID);
+            Delete(afspraak.Id);
             Insert(afspraak);
-
-            return true;
         }
 
-        public bool Delete(AfspraakId? id) {
+        public void Delete(AfspraakId? id) {
             Afspraak? oldAfspraak = GetById(id);
 
             if (oldAfspraak is null)
-                return false;
+                throw new ArgumentNullException();
 
-            return _afspraken.Remove(oldAfspraak);
+            _afspraken.Remove(oldAfspraak);
         }
         public IEnumerable<Afspraak> GetByDepartment(AfdelingId id) {
-            return _afspraken.Where(a => a.AfdelingID == id);
+            return _afspraken.Where(a => a.AfdelingId == id);
         }
 
         public IEnumerable<Afspraak> GetByArts(RizivNr rizivNr) {
@@ -67,7 +65,7 @@ namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
             DateTime vandaag = DateTime.Today;
             DateTime morgen = vandaag.AddDays(1);
 
-            return _afspraken.Where(a => 
+            return _afspraken.Where(a =>
             a.DatumTijdStart >= vandaag &&
             a.DatumTijdStart < morgen);
         }
@@ -81,7 +79,7 @@ namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory {
         }
 
         public IEnumerable<Afspraak> GetBetweenDates(DateOnly startDatum, DateOnly eindDatum) {
-            return _afspraken.Where(a => 
+            return _afspraken.Where(a =>
             DateOnly.FromDateTime(a.DatumTijdStart) >= startDatum &&
             DateOnly.FromDateTime(a.DatumTijdStart) <= eindDatum);
         }

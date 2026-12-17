@@ -9,7 +9,7 @@ namespace ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory {
 
         };
 
-        public Arts? GetById(PersoonId id) {
+        public Arts? GetById(ArtsId id) {
             Arts? arts = null;
 
             foreach (Arts a in _artsen) {
@@ -43,7 +43,7 @@ namespace ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory {
             Insert(arts);
         }
 
-        public void Delete(PersoonId id) {
+        public void Delete(ArtsId id) {
             Arts? oldArts = GetById(id);
 
             if (oldArts is null)

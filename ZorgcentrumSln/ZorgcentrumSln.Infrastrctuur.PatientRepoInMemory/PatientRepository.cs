@@ -1,14 +1,14 @@
-﻿using ZorgcentrumSln.Domain.Interfaces;
-using ZorgcentrumSln.Domain.Personen;
+﻿using ZorgcentrumSln.Buildingblocks.Exceptions;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
-using ZorgcentrumSln.Buildingblocks.Exceptions;
+using ZorgcentrumSln.Domain.Interfaces;
+using ZorgcentrumSln.Domain.Personen;
 
 namespace ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory {
     public class PatientRepository : IPatientRepository {
         private HashSet<Patient> _patienten = new() {
 
         };
-        public Patient? GetById(PersoonId id) {
+        public Patient? GetById(PatientId id) {
             Patient? patient = null;
 
             foreach (Patient p in _patienten) {
@@ -38,7 +38,7 @@ namespace ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory {
             Delete(patient.Id);
             Insert(patient);
         }
-        public void Delete(PersoonId id) {
+        public void Delete(PatientId id) {
             Patient? oldPatient = GetById(id);
 
             if (oldPatient is null)
