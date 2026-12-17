@@ -54,6 +54,7 @@ public class Afdeling {
 
     private readonly HashSet<RijksRegisterNr> _ingeschrevenPatienten = new();
     public IReadOnlyCollection<RijksRegisterNr> IngeschrevenPatienten => _ingeschrevenPatienten.AsReadOnly();
+
     public Result RegistreerPatient(RijksRegisterNr rrn) {
         if (IngeschrevenPatienten.Contains(rrn)) {
             return Result.Failure(Error.Create("Patient is al ingeschreven."));
@@ -64,6 +65,7 @@ public class Afdeling {
 
     private readonly HashSet<RizivNr> _ingeschrevenArtsen = new();
     public IReadOnlyCollection<RizivNr> IngeschrevenArtsen => _ingeschrevenArtsen.AsReadOnly();
+
     public Result RegistreerArts(RizivNr rizivNr) {
         if (IngeschrevenArtsen.Contains(rizivNr)) {
             return Result.Failure(Error.Create("Arts is al ingeschreven."));
@@ -74,8 +76,10 @@ public class Afdeling {
 
     private readonly HashSet<Afspraak> _afspraken = new();
     public IReadOnlyCollection<Afspraak> Afspraken => _afspraken.AsReadOnly();
+
     public Result VoegAfspraakToe(Afspraak afspraak) {
         List<Error> errors = new();
+
         //controle is arts ingeschreven op de afdeling
         if (!IngeschrevenArtsen.Contains(afspraak.ArtsRizivNr)) {
             errors.Add(new Error("De arts verbonden met deze afspraak is niet ingeschreven op deze afdeling."));
@@ -90,7 +94,7 @@ public class Afdeling {
         Overlapt(a, afspraak));
 
         if (artsHeeftOverlap) {
-            errors.Add(Error.Create("De arts heeft al een afspraak op dit tijdstip."));
+            errors.Add(Error.Create("De arts heeft al een afspraak die overlapt in tijd."));
         }
 
         //controle of de patient al een afspraak heeft op dat moment
@@ -99,7 +103,7 @@ public class Afdeling {
             Overlapt(a, afspraak));
 
         if (patientHeeftOverlap) {
-            errors.Add(Error.Create("De patiënt heeft al een afspraak op dit tijdstip."));
+            errors.Add(Error.Create("De patient heeft al een afspraak die overlapt in tijd."));
         }
 
         //controle of patient al een afspraak had bij dezelfde arts op dezelfde dag
@@ -109,7 +113,7 @@ public class Afdeling {
             a.DatumTijdStart.Date == afspraak.DatumTijdStart.Date);
 
         if (patientHeeftAfspraakBijArts) {
-            errors.Add(Error.Create("De patiënt heeft die dag al een afspraak bij deze arts."));
+            errors.Add(Error.Create("Een patiënt mag maar één afspraak hebben bij dezelfde arts op dezelfde dag."));
         }
 
         if (errors.Any()) {
