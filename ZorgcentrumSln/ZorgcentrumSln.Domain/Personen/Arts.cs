@@ -4,23 +4,17 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 namespace ZorgcentrumSln.Domain.Personen;
 
 public class Arts : Persoon {
+    ArtsId Id { get; }
 
-    private string _specialisatie;
-    public string Specialisatie {
-        get { return _specialisatie; }
-        init { _specialisatie = value; }
-    }
+    public string Specialisatie { get; }
 
-    private RizivNr _rizivNr;
-    public RizivNr RizivNr {
-        get { return _rizivNr; }
-        init { _rizivNr = value; }
-    }
+    public RizivNr RizivNr { get; }
 
     private Arts(ArtsId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate, string specialisatie, RizivNr rizivNr)
         : base(rrn, naam, voornaam, birthdate) {
-        _specialisatie = specialisatie;
-        _rizivNr = rizivNr;
+        Id = id;
+        Specialisatie = specialisatie;
+        RizivNr = rizivNr;
     }
 
     public static Result<Arts> Create(ArtsId id, RijksRegisterNr rrn, string naam, string voornaam, DateOnly birthdate, string specialisatie, RizivNr rizivNr) {
