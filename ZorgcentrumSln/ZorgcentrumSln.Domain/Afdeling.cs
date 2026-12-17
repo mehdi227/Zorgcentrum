@@ -10,6 +10,7 @@ public class Afdeling {
     public string Naam { get; }
     public string Code { get; }
     public string Specialiteit { get; }
+    public ZorgcentrumId
 
     public Afdeling(AfdelingId id, string naam, string code, string specialiteit) {
         Id = id;
@@ -101,6 +102,7 @@ public class Afdeling {
         if (patientHeeftAfspraakBijArts) {
             errors.Add(Error.Create("De patiënt heeft die dag al een afspraak bij deze arts."));
         }
+
         if (errors.Any()) {
             return Result.Failure(errors);
         } else {
