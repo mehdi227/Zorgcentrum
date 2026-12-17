@@ -6,27 +6,27 @@ namespace ZorgcentrumSln.ApplicationServices.Factories {
         public static AfspraakDto CreateAfspraakDto(Afspraak a) {
             return a switch {
                 Consultatie consultatie => new ConsultatieDto(
-                    consultatie.AfspraakID,
+                    consultatie.Id,
                     consultatie.DatumTijdStart,
                     consultatie.DuurMin,
-                    consultatie.AfdelingID,
+                    consultatie.AfdelingId,
                     consultatie.PatientRrn,
                     consultatie.ArtsRizivNr),
 
                 Operatie operatie => new OperatieDto(
-                    operatie.AfspraakID,
+                    operatie.Id,
                     operatie.DatumTijdStart,
                     operatie.DuurMin,
-                    operatie.AfdelingID,
+                    operatie.AfdelingId,
                     operatie.PatientRrn,
                     operatie.ArtsRizivNr,
                     operatie.Beschrijving),
 
                 Controle controle => new ControleDto(
-                    controle.AfspraakID,
+                    controle.Id,
                     controle.DatumTijdStart,
                     controle.DuurMin,
-                    controle.AfdelingID,
+                    controle.AfdelingId,
                     controle.PatientRrn,
                     controle.ArtsRizivNr,
                     controle.ReferentieAfspraakID)
