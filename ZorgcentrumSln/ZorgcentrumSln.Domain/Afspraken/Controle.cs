@@ -16,7 +16,7 @@ public class Controle : Afspraak {
     public static Result<Controle> Create(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr, AfspraakId referentieAfspraakId) {
         List<Error> errors = new();
 
-        var createcommons = CreateCommons(id, datumTijdStart, duurMin, patientRrn, artsRizivNr, afdelingId);
+        var createcommons = GetValidationErrors(id, datumTijdStart, duurMin, patientRrn, artsRizivNr, afdelingId);
         if (createcommons.IsFailure) {
             errors.AddRange(createcommons.Errors);
         }

@@ -14,13 +14,13 @@ public class Operatie : Afspraak {
     public static Result<Operatie> Create(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr, string beschrijving) {
         List<Error> errors = new();
 
-        var createcommons = CreateCommons(id, datumTijdStart, duurMin, patientRrn, artsRizivNr, afdelingId);
+        var createcommons = GetValidationErrors(id, datumTijdStart, duurMin, patientRrn, artsRizivNr, afdelingId);
         if (createcommons.IsFailure) {
             errors.AddRange(createcommons.Errors);
         }
 
-        if (!(duurMin >= 10)) {
-            errors.Add(Error.Create("een consultatie heeft een duurtijd van minstens 10 minuten."));
+        if (!(duurMin >= 30)) {
+            errors.Add(Error.Create("Een operatie heeft een duurtijd van minstens 30 minuten."));
         }
 
         if (string.IsNullOrWhiteSpace(beschrijving)) {

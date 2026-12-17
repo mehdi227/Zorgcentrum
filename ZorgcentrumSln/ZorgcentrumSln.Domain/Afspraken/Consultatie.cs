@@ -10,7 +10,7 @@ namespace ZorgcentrumSln.Domain.Afspraken {
         public static Result<Consultatie> Create(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr) {
             List<Error> errors = new();
 
-            var createcommons = CreateCommons(id, datumTijdStart, duurMin, patientRrn, artsRizivNr, afdelingId);
+            var createcommons = GetValidationErrors(id, datumTijdStart, duurMin, patientRrn, artsRizivNr, afdelingId);
             if (createcommons.IsFailure) {
                 errors.AddRange(createcommons.Errors);
             }

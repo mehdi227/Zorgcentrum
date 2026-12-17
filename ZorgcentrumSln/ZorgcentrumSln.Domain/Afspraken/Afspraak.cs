@@ -35,6 +35,14 @@ public abstract class Afspraak {
             errors.AddRange(createAfspraakId.Errors);
         }
 
+        if (datumTijdStart > DateTime.Now) {
+            errors.Add(Error.Create("start van afspraak mag niet in de toekomst liggen"));
+        }
+
+        if (duurMin < 0) {
+            errors.Add(Error.Create("duur van afspraak mag niet negatief zijn"));
+        }
+
         var createPatientId = RijksRegisterNr.Create(patientRrn.Value);
         if (createPatientId.IsFailure) {
             errors.AddRange(createPatientId.Errors);
