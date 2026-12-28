@@ -14,7 +14,7 @@ public sealed record AfspraakId {
         if (id == Guid.Empty) {
             return Result<AfspraakId>.Failure(Error.Create("Het Afspraak ID mag niet leeg zijn."));
         }
-        return Result<AfspraakId>.Succes(new AfspraakId(id));
+        return Result<AfspraakId>.Success(new AfspraakId(id));
     }
 
     public static AfspraakId CreateUnique() => new(Guid.NewGuid());

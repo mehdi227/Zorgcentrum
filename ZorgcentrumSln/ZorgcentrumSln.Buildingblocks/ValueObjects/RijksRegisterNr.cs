@@ -2,16 +2,16 @@
 
 namespace ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-public record RijksRegisterNr {
+public sealed record RijksRegisterNr {
     public string Value { get; }
     private RijksRegisterNr(string value) {
         Value = value;
     }
     public static Result<RijksRegisterNr> Create(string value) {
-        if (!IsRrnStructuurValid(value) && !IsChecksum97Valid(value)) {
+        if (!IsRrnStructuurValid(value) || !IsChecksum97Valid(value)) {
             return Result<RijksRegisterNr>.Failure(Error.Create("Dit is geen geldig rijksregister nummer."));
         }
-        return Result<RijksRegisterNr>.Succes(new RijksRegisterNr(value));
+        return Result<RijksRegisterNr>.Success(new RijksRegisterNr(value));
     }
     public static bool IsRrnStructuurValid(string value) {
         //structuur controle

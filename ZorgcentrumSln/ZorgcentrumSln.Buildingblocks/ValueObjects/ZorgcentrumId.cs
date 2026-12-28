@@ -12,7 +12,7 @@ namespace ZorgcentrumSln.Buildingblocks.ValueObjects {
                 return Result<ZorgcentrumId>.Failure(Error.Create("Het zorgcentrum ID mag niet leeg zijn."));
             }
 
-            return Result<ZorgcentrumId>.Succes(new ZorgcentrumId(id));
+            return Result<ZorgcentrumId>.Success(new ZorgcentrumId(id));
         }
         public static ZorgcentrumId CreateUnique() => new(Guid.NewGuid());
     }

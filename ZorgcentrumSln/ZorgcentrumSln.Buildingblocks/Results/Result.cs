@@ -10,7 +10,7 @@ public class Result {
         Errors = errors;
     }
 
-    public static Result Succes()
+    public static Result Success()
         => new(true, Array.Empty<Error>());
 
     public static Result Failure(IReadOnlyCollection<Error> errors)
@@ -28,7 +28,7 @@ public class Result<T> : Result {
     }
     public T? Value { get; }
 
-    public static Result<T> Succes(T value) {
+    public static Result<T> Success(T value) {
         return new Result<T>(true, value, Array.Empty<Error>());
     }
     public static Result<T> Failure(IEnumerable<Error> errors) {

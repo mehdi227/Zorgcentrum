@@ -13,7 +13,7 @@ namespace ZorgcentrumSln.Buildingblocks.ValueObjects {
                 return Result<PatientId>.Failure(Error.Create("Het persoon ID mag niet leeg zijn."));
             }
 
-            return Result<PatientId>.Succes(new PatientId(id));
+            return Result<PatientId>.Success(new PatientId(id));
         }
 
         public static PatientId CreateUnique() => new(Guid.NewGuid());

@@ -1,5 +1,4 @@
-﻿using System.Reflection.Metadata.Ecma335;
-using ZorgcentrumSln.ApplicationServices.Dtos;
+﻿using ZorgcentrumSln.ApplicationServices.Dtos;
 using ZorgcentrumSln.ApplicationServices.Factories;
 using ZorgcentrumSln.Buildingblocks.Results;
 using ZorgcentrumSln.Buildingblocks.ValueObjects;
@@ -155,7 +154,7 @@ namespace ZorgcentrumSln.ApplicationServices.Services {
             AfdelingId afdelingID,
             RijksRegisterNr patientRRN,
             RizivNr artsRizivNr) {
-            Result<Consultatie> createConsultatieResult = 
+            Result<Consultatie> createConsultatieResult =
                 Consultatie.Create(
                     id,
                     datumTijdStart,
@@ -310,6 +309,6 @@ namespace ZorgcentrumSln.ApplicationServices.Services {
 
             return afspraakDtos;
         }
-        
+
     }
 }

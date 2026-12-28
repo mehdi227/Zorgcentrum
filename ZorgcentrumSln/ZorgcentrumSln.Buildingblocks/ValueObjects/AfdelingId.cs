@@ -13,7 +13,7 @@ public class AfdelingId {
         if (id == Guid.Empty) {
             return Result<AfdelingId>.Failure(Error.Create("Het afdeling ID mag niet leeg zijn."));
         }
-        return Result<AfdelingId>.Succes(new AfdelingId(id));
+        return Result<AfdelingId>.Success(new AfdelingId(id));
     }
 
     public static AfdelingId CreateUnique() => new(Guid.NewGuid());

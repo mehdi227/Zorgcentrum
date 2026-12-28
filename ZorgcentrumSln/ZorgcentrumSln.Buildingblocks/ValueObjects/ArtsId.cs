@@ -14,7 +14,7 @@ public sealed record ArtsId {
             return Result<ArtsId>.Failure(Error.Create("Het persoon ID mag niet leeg zijn."));
         }
 
-        return Result<ArtsId>.Succes(new ArtsId(id));
+        return Result<ArtsId>.Success(new ArtsId(id));
     }
 
     public static ArtsId CreateUnique() => new(Guid.NewGuid());

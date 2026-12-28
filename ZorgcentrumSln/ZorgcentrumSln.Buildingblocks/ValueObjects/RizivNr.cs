@@ -2,7 +2,7 @@
 
 namespace ZorgcentrumSln.Buildingblocks.ValueObjects;
 
-public record RizivNr {
+public sealed record RizivNr {
     private RizivNr(string value) {
         Value = value;
     }
@@ -10,7 +10,7 @@ public record RizivNr {
     public string Value { get; }
     public static Result<RizivNr> Create(string value) {
 
-        return Result<RizivNr>.Succes(new RizivNr(value));
+        return Result<RizivNr>.Success(new RizivNr(value));
     }
 
     public static Result IsChecksumValid() {
