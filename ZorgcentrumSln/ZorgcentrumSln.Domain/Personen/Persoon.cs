@@ -23,7 +23,7 @@ public abstract class Persoon {
         string date = DateOnly.ParseExact(birthdate.ToString(), "yy-MM-dd", CultureInfo.InvariantCulture).ToString();
         string rrnDate = rrn[..6];
         if (date == rrnDate) {
-            return Result.Succes();
+            return Result.Success();
         } else return Result.Failure(new Error("RijksregisterNummer komt niet overeen met de geboortedatum"));
     }
 
@@ -62,6 +62,6 @@ public abstract class Persoon {
         }
         //alles is goed verlopen er zijn geen errors dus return Result met Object
 
-        return Result<(RijksRegisterNr Rrn, String Naam, String Voornaam, DateOnly Birthdate)>.Succes((rrn, naam, voornaam, birthdate));
+        return Result<(RijksRegisterNr Rrn, String Naam, String Voornaam, DateOnly Birthdate)>.Success((rrn, naam, voornaam, birthdate));
     }
 }

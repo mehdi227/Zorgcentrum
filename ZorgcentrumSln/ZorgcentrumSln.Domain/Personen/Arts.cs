@@ -33,6 +33,10 @@ public class Arts : Persoon {
             errors.AddRange(artsResult.Errors);
         }
 
+        if (string.IsNullOrWhiteSpace(specialisatie)) {
+            errors.Add(Error.Create("Een arts moet exact 1 specialisatie hebben."));
+        }
+
         var createRizivNrResult = RizivNr.Create(rizivNr.Value);
 
         if (createRizivNrResult.IsFailure) {
@@ -42,6 +46,6 @@ public class Arts : Persoon {
         if (errors.Any()) {
             return Result<Arts>.Failure(errors);
         }
-        return Result<Arts>.Succes(new Arts(id, rrn, naam, voornaam, birthdate, specialisatie, rizivNr));
+        return Result<Arts>.Success(new Arts(id, rrn, naam, voornaam, birthdate, specialisatie, rizivNr));
     }
 }

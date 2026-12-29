@@ -5,28 +5,23 @@ namespace ZorgcentrumSln.Domain.Afspraken;
 
 public abstract class Afspraak {
     public AfspraakId Id { get; }
-
     public DateTime DatumTijdStart { get; }
-
     public int DuurMin { get; }
-
-    public RijksRegisterNr PatientRrn { get; }
-
-    public RizivNr ArtsRizivNr { get; }
-
     public AfdelingId AfdelingId { get; }
+    public PatientId PatientId { get; }
+    public ArtsId ArtsId { get; }
 
-    protected Afspraak(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr) {
+    protected Afspraak(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, PatientId patientId, ArtsId artsId) {
         Id = id;
         DatumTijdStart = datumTijdStart;
         DuurMin = duurMin;
         AfdelingId = afdelingId;
-        PatientRrn = patientRrn;
-        ArtsRizivNr = artsRizivNr;
+        PatientId = patientId;
+        ArtsId = artsId;
     }
 
-    public static Result<(AfspraakId AfspraakID, DateTime DatumTijdStart, int DuurMin, RijksRegisterNr PatientRrn, RizivNr ArtsRizivNr, AfdelingId AfdelingID)> GetValidationErrors(
-        AfspraakId afspraakId, DateTime datumTijdStart, int duurMin, RijksRegisterNr patientRrn, RizivNr artsRizivNr, AfdelingId afdelingId) {
+    public static Result<(AfspraakId AfspraakID, DateTime DatumTijdStart, int DuurMin, AfdelingId AfdelingId, PatientId PatientId, ArtsId ArtsId)> GetValidationErrors(
+        AfspraakId afspraakId, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, PatientId patientId, ArtsId artsId) {
 
         List<Error> errors = new();
 
@@ -43,25 +38,25 @@ public abstract class Afspraak {
             errors.Add(Error.Create("duur van afspraak mag niet negatief zijn"));
         }
 
-        var createPatientId = RijksRegisterNr.Create(patientRrn.Value);
-        if (createPatientId.IsFailure) {
-            errors.AddRange(createPatientId.Errors);
+        var createPatientIdResult = PatientId.Create(patientId.Value);
+        if (createPatientIdResult.IsFailure) {
+            errors.AddRange(createPatientIdResult.Errors);
         }
 
-        var createArtsId = RizivNr.Create(artsRizivNr.Value);
-        if (createArtsId.IsFailure) {
-            errors.AddRange(createArtsId.Errors);
+        var createArtsIdResult = ArtsId.Create(artsId.Value);
+        if (createArtsIdResult.IsFailure) {
+            errors.AddRange(createArtsIdResult.Errors);
         }
 
-        var createAfdelingId = AfdelingId.Create(afdelingId.Value);
-        if (createAfdelingId.IsFailure) {
-            errors.AddRange(createAfdelingId.Errors);
+        var createAfdelingIdResult = AfdelingId.Create(afdelingId.Value);
+        if (createAfdelingIdResult.IsFailure) {
+            errors.AddRange(createAfdelingIdResult.Errors);
         }
 
         if (errors.Any()) {
-            return Result<(AfspraakId AfspraakID, DateTime DatumTijdStart, int DuurMin, RijksRegisterNr PatientRrn, RizivNr ArtsRizivNr, AfdelingId AfdelingID)>.Failure(errors);
+            return Result<(AfspraakId AfspraakID, DateTime DatumTijdStart, int DuurMin, AfdelingId AfdelingId, PatientId PatientId, ArtsId ArtsId)>.Failure(errors);
         }
-        return Result<(AfspraakId AfspraakID, DateTime DatumTijdStart, int DuurMin, RijksRegisterNr PatientRrn, RizivNr ArtsRizivNr, AfdelingId AfdelingID)>.Succes((afspraakId, datumTijdStart, duurMin, patientRrn, artsRizivNr, afdelingId));
+        return Result<(AfspraakId AfspraakID, DateTime DatumTijdStart, int DuurMin, AfdelingId AfdelingId, PatientId PatientId, ArtsId ArtsId)>.Success((afspraakId, datumTijdStart, duurMin, afdelingId, patientId, artsId));
     }
 
     public override bool Equals(object? obj) {

@@ -6,15 +6,30 @@ namespace ZorgcentrumSln.Domain.Afspraken;
 public class Operatie : Afspraak {
     public string Beschrijving { get; }
 
-    public Operatie(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr, string beschrijving)
-        : base(id, datumTijdStart, duurMin, afdelingId, patientRrn, artsRizivNr) {
+    public Operatie(
+        AfspraakId id,
+        DateTime datumTijdStart,
+        int duurMin,
+        AfdelingId afdelingId,
+        PatientId patientId,
+        ArtsId artsId,
+        string beschrijving)
+        : base(id, datumTijdStart, duurMin, afdelingId, patientId, artsId) {
         Beschrijving = beschrijving;
     }
 
-    public static Result<Operatie> Create(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr, string beschrijving) {
+    public static Result<Operatie> Create(
+        AfspraakId id,
+        DateTime datumTijdStart,
+        int duurMin,
+        AfdelingId afdelingId,
+        PatientId patientId,
+        ArtsId artsId,
+        string beschrijving) 
+    {
         List<Error> errors = new();
 
-        var createcommons = GetValidationErrors(id, datumTijdStart, duurMin, patientRrn, artsRizivNr, afdelingId);
+        var createcommons = GetValidationErrors(id, datumTijdStart, duurMin, afdelingId, patientId, artsId);
         if (createcommons.IsFailure) {
             errors.AddRange(createcommons.Errors);
         }
@@ -31,6 +46,6 @@ public class Operatie : Afspraak {
             return Result<Operatie>.Failure(errors);
         }
 
-        return Result<Operatie>.Succes(new Operatie(id, datumTijdStart, duurMin, afdelingId, patientRrn, artsRizivNr, beschrijving));
+        return Result<Operatie>.Success(new Operatie(id, datumTijdStart, duurMin, afdelingId, patientId, artsId, beschrijving));
     }
 }

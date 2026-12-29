@@ -32,6 +32,6 @@ public class Patient : Persoon {
             return Result<Patient>.Failure(errors);
         }
 
-        return Result<Patient>.Succes(new Patient(id, rrn, naam, voornaam, birthdate));
+        return Result<Patient>.Success(new Patient(id, rrn, naam, voornaam, birthdate));
     }
 }

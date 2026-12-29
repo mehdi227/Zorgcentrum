@@ -7,8 +7,8 @@ public interface IAfspraakRepositoryReadOnly {
     Afspraak? GetById(AfspraakId id);
     IEnumerable<Afspraak> GetAll();
     IEnumerable<Afspraak> GetByDepartment(AfdelingId id);
-    IEnumerable<Afspraak> GetByArts(RizivNr rizivNr);
-    IEnumerable<Afspraak> GetByPatient(RijksRegisterNr rrn);
+    IEnumerable<Afspraak> GetByArts(ArtsId artsId);
+    IEnumerable<Afspraak> GetByPatient(PatientId patientId);
     IEnumerable<Afspraak> GetToday();
     IEnumerable<Afspraak> GetInFuture();
     IEnumerable<Afspraak> GetInPast();
@@ -16,7 +16,7 @@ public interface IAfspraakRepositoryReadOnly {
 }
 
 public interface IAfspraakRepository : IAfspraakRepositoryReadOnly {
-    public void Insert(Afspraak afspraak);
-    public void Update(Afspraak afspraak);
-    public void Delete(AfspraakId id);
+    void Insert(Afspraak afspraak);
+    void Update(Afspraak afspraak);
+    void Delete(AfspraakId id);
 }

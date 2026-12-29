@@ -49,29 +49,29 @@ public class Afdeling {
             return Result<Afdeling>.Failure(errors);
         }
 
-        return Result<Afdeling>.Succes(new Afdeling(id, naam, code, specialiteit, zorgcentrumId));
+        return Result<Afdeling>.Success(new Afdeling(id, naam, code, specialiteit, zorgcentrumId));
     }
 
-    private readonly HashSet<RijksRegisterNr> _ingeschrevenPatienten = new();
-    public IReadOnlyCollection<RijksRegisterNr> IngeschrevenPatienten => _ingeschrevenPatienten.AsReadOnly();
+    private readonly HashSet<PatientId> _patienten = new();
+    public IReadOnlyCollection<PatientId> Patienten => _patienten.AsReadOnly();
 
-    public Result RegistreerPatient(RijksRegisterNr rrn) {
-        if (IngeschrevenPatienten.Contains(rrn)) {
+    public Result RegistreerPatient(PatientId patientId) {
+        if (Patienten.Contains(patientId)) {
             return Result.Failure(Error.Create("Patient is al ingeschreven."));
         }
-        _ingeschrevenPatienten.Add(rrn);
-        return Result.Succes();
+        _patienten.Add(patientId);
+        return Result.Success();
     }
 
-    private readonly HashSet<RizivNr> _ingeschrevenArtsen = new();
-    public IReadOnlyCollection<RizivNr> IngeschrevenArtsen => _ingeschrevenArtsen.AsReadOnly();
+    private readonly HashSet<ArtsId> _artsen = new();
+    public IReadOnlyCollection<ArtsId> Artsen => _artsen.AsReadOnly();
 
-    public Result RegistreerArts(RizivNr rizivNr) {
-        if (IngeschrevenArtsen.Contains(rizivNr)) {
+    public Result RegistreerArts(ArtsId artsId) {
+        if (Artsen.Contains(artsId)) {
             return Result.Failure(Error.Create("Arts is al ingeschreven."));
         }
-        _ingeschrevenArtsen.Add(rizivNr);
-        return Result.Succes();
+        _artsen.Add(artsId);
+        return Result.Success();
     }
 
     private readonly HashSet<Afspraak> _afspraken = new();
@@ -81,16 +81,16 @@ public class Afdeling {
         List<Error> errors = new();
 
         //controle is arts ingeschreven op de afdeling
-        if (!IngeschrevenArtsen.Contains(afspraak.ArtsRizivNr)) {
+        if (!Artsen.Contains(afspraak.ArtsId)) {
             errors.Add(new Error("De arts verbonden met deze afspraak is niet ingeschreven op deze afdeling."));
         }
         //controle is patient ingeschreven op de afdeling
-        if (!IngeschrevenPatienten.Contains(afspraak.PatientRrn)) {
+        if (!Patienten.Contains(afspraak.PatientId)) {
             errors.Add(new Error("De patient verbonden met deze afspraak is niet ingeschreven op deze afdeling."));
         }
         //controle of de arts al een afspraak heeft op dat moment
         bool artsHeeftOverlap = Afspraken.Any(a =>
-        a.ArtsRizivNr == afspraak.ArtsRizivNr &&
+        a.ArtsId == afspraak.ArtsId &&
         Overlapt(a, afspraak));
 
         if (artsHeeftOverlap) {
@@ -99,7 +99,7 @@ public class Afdeling {
 
         //controle of de patient al een afspraak heeft op dat moment
         bool patientHeeftOverlap = Afspraken.Any(a =>
-            a.PatientRrn == afspraak.PatientRrn &&
+            a.PatientId == afspraak.PatientId &&
             Overlapt(a, afspraak));
 
         if (patientHeeftOverlap) {
@@ -108,8 +108,8 @@ public class Afdeling {
 
         //controle of patient al een afspraak had bij dezelfde arts op dezelfde dag
         bool patientHeeftAfspraakBijArts = Afspraken.Any(a =>
-            a.PatientRrn == afspraak.PatientRrn &&
-            a.ArtsRizivNr == afspraak.ArtsRizivNr &&
+            a.PatientId == afspraak.PatientId &&
+            a.ArtsId == afspraak.ArtsId &&
             a.DatumTijdStart.Date == afspraak.DatumTijdStart.Date);
 
         if (patientHeeftAfspraakBijArts) {
@@ -122,7 +122,7 @@ public class Afdeling {
 
         _afspraken.Add(afspraak);
 
-        return Result.Succes();
+        return Result.Success();
     }
     private bool Overlapt(Afspraak afspraakA, Afspraak afspraakB) {
         DateTime eindeA = afspraakA.DatumTijdStart.AddMinutes(afspraakA.DuurMin);
@@ -142,6 +142,6 @@ public class Afdeling {
     }
 
     public override int GetHashCode() {
-        throw new NotImplementedException();
+        return Id.GetHashCode();
     }
 }

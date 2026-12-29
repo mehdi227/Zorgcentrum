@@ -3,14 +3,14 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 
 namespace ZorgcentrumSln.Domain.Afspraken {
     public class Consultatie : Afspraak {
-        public Consultatie(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr)
-            : base(id, datumTijdStart, duurMin, afdelingId, patientRrn, artsRizivNr) {
+        public Consultatie(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, PatientId patientId, ArtsId artsId)
+            : base(id, datumTijdStart, duurMin, afdelingId, patientId, artsId) {
 
         }
-        public static Result<Consultatie> Create(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, RijksRegisterNr patientRrn, RizivNr artsRizivNr) {
+        public static Result<Consultatie> Create(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, PatientId patientId, ArtsId artsId) {
             List<Error> errors = new();
 
-            var createcommons = GetValidationErrors(id, datumTijdStart, duurMin, patientRrn, artsRizivNr, afdelingId);
+            var createcommons = GetValidationErrors(id, datumTijdStart, duurMin, afdelingId, patientId, artsId);
             if (createcommons.IsFailure) {
                 errors.AddRange(createcommons.Errors);
             }
@@ -22,7 +22,7 @@ namespace ZorgcentrumSln.Domain.Afspraken {
             if (errors.Any()) {
                 return Result<Consultatie>.Failure(errors);
             }
-            return Result<Consultatie>.Succes(new Consultatie(id, datumTijdStart, duurMin, afdelingId, patientRrn, artsRizivNr));
+            return Result<Consultatie>.Success(new Consultatie(id, datumTijdStart, duurMin, afdelingId, patientId, artsId));
         }
     }
 }
