@@ -1,9 +1,8 @@
-﻿using ZorgcentrumSln.Buildingblocks.ValueObjects;
+﻿using Microsoft.Data.SqlClient;
+using ZorgcentrumSln.Buildingblocks.Exceptions;
+using ZorgcentrumSln.Buildingblocks.ValueObjects;
 using ZorgcentrumSln.Domain.Afspraken;
 using ZorgcentrumSln.Domain.Interfaces;
-using ZorgcentrumSln.Buildingblocks.Exceptions;
-using Microsoft.Data.SqlClient;
-using ZorgcentrumSln.Buildingblocks.Results;
 
 namespace ZorgcentrumSln.Infrastructuur.AfspraakRepoDB;
 
@@ -12,6 +11,39 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
 
     public AfspraakRepositoryDB(string connectionString) {
         _connectionString = connectionString;
+    }
+
+    public Afspraak? GetById(AfspraakId id) {
+        try {
+            using SqlConnection connection = new(_connectionString);
+
+            const string sql = @"
+                SELECT  a.ID,
+                        a.AfspraakType,
+                        a.Datum,
+                        a.Tijd,
+                        a.Duur,
+                        a.ArtsID,
+                        a.PatientID,
+                        a.AfdelingID
+                FROM Afspraken a
+                WHERE a.ID = @ID";
+
+            using SqlCommand command = new(sql, connection);
+
+            command.Parameters.AddWithValue("@ID", id.Value);
+
+            connection.Open();
+
+            using SqlDataReader reader = command.ExecuteReader();
+
+            if (!reader.Read())
+                return null;
+
+            return MapAfspraak(reader);
+        } catch (Exception ex) {
+            throw new InfrastructuurException("Fout bij ophalen van afspraak", ex);
+        }
     }
 
     public IEnumerable<Afspraak> GetAll() {
@@ -66,39 +98,6 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
         }
     }
 
-    public Afspraak? GetById(AfspraakId id) {
-        try {
-            using SqlConnection connection = new(_connectionString);
-
-            const string sql = @"
-                SELECT  a.ID,
-                        a.AfspraakType,
-                        a.Datum,
-                        a.Tijd,
-                        a.Duur,
-                        a.ArtsID,
-                        a.PatientID,
-                        a.AfdelingID
-                FROM Afspraken a
-                WHERE a.ID = @ID";
-
-            using SqlCommand command = new(sql, connection);
-
-            command.Parameters.AddWithValue("@ID", id.Value);
-
-            connection.Open();
-
-            using SqlDataReader reader = command.ExecuteReader();
-
-            if (!reader.Read())
-                return null;
-
-            return MapAfspraak(reader);
-        } catch (Exception ex) {
-            throw new InfrastructuurException("Fout bij ophalen van afspraak", ex);
-        }
-    }
-
     public void Insert(Afspraak afspraak) {
         if (afspraak is null) {
             throw new ArgumentNullException(nameof(afspraak));
@@ -135,11 +134,11 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
         }
     }
 
-    public bool Update(Afspraak afspraak) {
+    public void Update(Afspraak afspraak) {
         throw new NotImplementedException();
     }
 
-    public bool Delete(AfspraakId id) {
+    public void Delete(AfspraakId id) {
         throw new NotImplementedException();
     }
 
@@ -181,29 +180,30 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
         }
 
         AfdelingId afdelingId = createAfdelingIdResult.Value!;
-        //GetPatientRrn
-        string rijksRegisterNummerPatientAsString =
-            reader.GetString(reader.GetOrdinal("RijksRegisterNummerPatient"));
 
-        var createRijksRegisterNrPatient = RijksRegisterNr.Create(rijksRegisterNummerPatientAsString);
+        //Get PatientId TODO: add database row for Guid
+        Guid patientIdGuidResult =
+            reader.GetGuid(reader.GetOrdinal("PatientId"));
+
+        var createRijksRegisterNrPatient = PatientId.Create(patientIdGuidResult);
 
         if (createRijksRegisterNrPatient.IsFailure) {
             throw new DataIntegriteitException("Fout op een patient rijksregisternummer", createRijksRegisterNrPatient.Errors);
         }
 
-        RijksRegisterNr patientRrn = createRijksRegisterNrPatient.Value!;
+        PatientId patientId = createRijksRegisterNrPatient.Value!;
 
-        //GetArtsRizivNr
-        string ArtsRizivNrAsString =
-            reader.GetString(reader.GetOrdinal("RizivNummerArts"));
+        //Get ArtsId TODO: add database row for Guid 
+        Guid ArtsIdGuid =
+            reader.GetGuid(reader.GetOrdinal("RizivNummerArts"));
 
-        var createArtsRizivNrResult = RizivNr.Create(ArtsRizivNrAsString);
+        var createArtsIdResult = ArtsId.Create(ArtsIdGuid);
 
-        if (createArtsRizivNrResult.IsFailure) {
-            throw new DataIntegriteitException("Fout op een arts rizivNr", createArtsRizivNrResult.Errors);
+        if (createArtsIdResult.IsFailure) {
+            throw new DataIntegriteitException("Fout op een arts rizivNr", createArtsIdResult.Errors);
         }
 
-        RizivNr artsRizivNr = createArtsRizivNrResult.Value!;
+        ArtsId artsId = createArtsIdResult.Value!;
         //GetOperatieBeschrijving
         string beschrijving = reader.GetString(reader.GetOrdinal("Beschrijving"));
 
@@ -225,8 +225,8 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
                     datumTijdStart,
                     duurMin,
                     afdelingId,
-                    patientRrn,
-                    artsRizivNr);
+                    patientId,
+                    artsId);
 
                 if (createConsultatieResult.IsFailure) {
                     throw new DataIntegriteitException("Fout op aanmaken Consultatie", createConsultatieResult.Errors);
@@ -240,8 +240,8 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
                     datumTijdStart,
                     duurMin,
                     afdelingId,
-                    patientRrn,
-                    artsRizivNr,
+                    patientId,
+                    artsId,
                     beschrijving);
 
                 if (createOperatieResult.IsFailure) {
@@ -256,8 +256,8 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
                     datumTijdStart,
                     duurMin,
                     afdelingId,
-                    patientRrn,
-                    artsRizivNr,
+                    patientId,
+                    artsId,
                     referentieAfspraakId);
 
                 if (createControleResult.IsFailure) {
@@ -335,34 +335,26 @@ public class AfspraakRepositoryDB : IAfspraakRepository {
         SqlTransaction transaction) {
 
     }
-
-    public IEnumerable<Afspraak> GetBetweenDates(DateOnly startDatum, DateOnly eindDatum) {
-        throw new NotImplementedException();
-    }
-
-    public IEnumerable<Afspraak> GetByArts(RizivNr rizivNr) {
-        throw new NotImplementedException();
-    }
-
     public IEnumerable<Afspraak> GetByDepartment(AfdelingId id) {
         throw new NotImplementedException();
     }
-
-
-
-    public IEnumerable<Afspraak> GetByPatient(RijksRegisterNr rrn) {
+    public IEnumerable<Afspraak> GetByArts(ArtsId artsId) {
         throw new NotImplementedException();
     }
-
+    public IEnumerable<Afspraak> GetByPatient(PatientId patientId) {
+        throw new NotImplementedException();
+    }
+    public IEnumerable<Afspraak> GetToday() {
+        throw new NotImplementedException();
+    }
     public IEnumerable<Afspraak> GetInFuture() {
         throw new NotImplementedException();
     }
-
     public IEnumerable<Afspraak> GetInPast() {
         throw new NotImplementedException();
     }
 
-    public IEnumerable<Afspraak> GetToday() {
+    public IEnumerable<Afspraak> GetBetweenDates(DateOnly startDatum, DateOnly eindDatum) {
         throw new NotImplementedException();
     }
 }

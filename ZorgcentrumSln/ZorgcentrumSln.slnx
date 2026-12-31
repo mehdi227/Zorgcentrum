@@ -5,9 +5,15 @@
   <Folder Name="/01 Presentatie/">
     <Project Path="ZorgcentrumSln.Presentatie/ZorgcentrumSln.Presentatie.csproj" />
   </Folder>
-  <Folder Name="/01 Presentatie/AfspraakImportAppCui/" />
-  <Folder Name="/01 Presentatie/ArtsImportAppCui/" />
-  <Folder Name="/01 Presentatie/PatientImportAppCui/" />
+  <Folder Name="/01 Presentatie/AfspraakImportAppCui/">
+    <Project Path="AfspraakImprotAppCui/AfspraakImprotAppCui.csproj" Id="4700e613-65a8-4e9b-97dc-a1a2658b18f9" />
+  </Folder>
+  <Folder Name="/01 Presentatie/ArtsImportAppCui/">
+    <Project Path="ArtsImportAppCui/ArtsImportAppCui.csproj" Id="19427b02-6631-4cd9-b9d2-de45533a0de5" />
+  </Folder>
+  <Folder Name="/01 Presentatie/PatientImportAppCui/">
+    <Project Path="PatientImportAppCui/PatientImportAppCui.csproj" Id="5cb873d1-a06e-4836-bf73-ac82707149a9" />
+  </Folder>
   <Folder Name="/02 Application Services/">
     <Project Path="ZorgcentrumSln.ApplicationServices/ZorgcentrumSln.ApplicationServices.csproj" />
   </Folder>
@@ -16,13 +22,17 @@
   </Folder>
   <Folder Name="/04 Infrastructuur/">
     <Project Path="ZorgcentrumSln.Infrastructuur.AfspraakRepoDB/ZorgcentrumSln.Infrastructuur.AfspraakRepoDB.csproj" Id="7c03a78c-a0a2-44a6-845f-4ee974ce523b" />
+    <Project Path="ZorgcentrumSln.Infrastructuur.Import/ZorgcentrumSln.Infrastructuur.Import.csproj" Id="2e2b0b36-5590-4e4e-98d2-020c6469dc2f" />
   </Folder>
   <Folder Name="/04 Infrastructuur/RepoInMemory/">
     <Project Path="ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory/ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory.csproj" Id="62614870-6697-4b24-b46b-daec265f7310" />
     <Project Path="ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory/ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory.csproj" />
     <Project Path="ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory/ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory.csproj" Id="244a2d74-c9dc-44d1-b380-dc4186df8465" />
+    <Project Path="ZorgcentumSln.Infrastructuur.AfdelingRepoInMemory/ZorgcentumSln.Infrastructuur.AfdelingRepoInMemory.csproj" Id="45f10cba-feed-40ab-aa7f-22f7f5a4b784" />
   </Folder>
   <Folder Name="/05 xUnit Tests/">
     <Project Path="ZorgcentrumSln.BuildingBlocks.UT/ZorgcentrumSln.BuildingBlocks.UT.csproj" Id="29fd0b98-b9cd-4c84-adcf-8804fb42c056" />
+    <Project Path="ZorgcentrumSln.Domain.UT/ZorgcentrumSln.Domain.UT.csproj" />
+    <Project Path="ZorgcentrumSln.Infrastructuur.UT/ZorgcentrumSln.Infrastructuur.UT.csproj" />
   </Folder>
 </Solution>

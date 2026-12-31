@@ -6,27 +6,12 @@ namespace ZorgcentrumSln.Domain.Afspraken;
 public class Operatie : Afspraak {
     public string Beschrijving { get; }
 
-    public Operatie(
-        AfspraakId id,
-        DateTime datumTijdStart,
-        int duurMin,
-        AfdelingId afdelingId,
-        PatientId patientId,
-        ArtsId artsId,
-        string beschrijving)
+    private Operatie(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, PatientId patientId, ArtsId artsId, string beschrijving)
         : base(id, datumTijdStart, duurMin, afdelingId, patientId, artsId) {
         Beschrijving = beschrijving;
     }
 
-    public static Result<Operatie> Create(
-        AfspraakId id,
-        DateTime datumTijdStart,
-        int duurMin,
-        AfdelingId afdelingId,
-        PatientId patientId,
-        ArtsId artsId,
-        string beschrijving) 
-    {
+    public static Result<Operatie> Create(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, PatientId patientId, ArtsId artsId, string beschrijving) {
         List<Error> errors = new();
 
         var createcommons = GetValidationErrors(id, datumTijdStart, duurMin, afdelingId, patientId, artsId);

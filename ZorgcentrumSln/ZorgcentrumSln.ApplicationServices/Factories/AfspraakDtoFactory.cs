@@ -10,16 +10,16 @@ namespace ZorgcentrumSln.ApplicationServices.Factories {
                     consultatie.DatumTijdStart,
                     consultatie.DuurMin,
                     consultatie.AfdelingId,
-                    consultatie.PatientRrn,
-                    consultatie.ArtsRizivNr),
+                    consultatie.PatientId,
+                    consultatie.ArtsId),
 
                 Operatie operatie => new OperatieDto(
                     operatie.Id,
                     operatie.DatumTijdStart,
                     operatie.DuurMin,
                     operatie.AfdelingId,
-                    operatie.PatientRrn,
-                    operatie.ArtsRizivNr,
+                    operatie.PatientId,
+                    operatie.ArtsId,
                     operatie.Beschrijving),
 
                 Controle controle => new ControleDto(
@@ -27,8 +27,8 @@ namespace ZorgcentrumSln.ApplicationServices.Factories {
                     controle.DatumTijdStart,
                     controle.DuurMin,
                     controle.AfdelingId,
-                    controle.PatientRrn,
-                    controle.ArtsRizivNr,
+                    controle.PatientId,
+                    controle.ArtsId,
                     controle.ReferentieAfspraakID)
 
             };

@@ -1,4 +1,5 @@
-﻿namespace ZorgcentrumSln.Domain.UT {
-    internal class ZorgcentrumTests {
-    }
+﻿namespace ZorgcentrumSln.Domain.UT;
+
+public class ZorgcentrumTests {
+
 }

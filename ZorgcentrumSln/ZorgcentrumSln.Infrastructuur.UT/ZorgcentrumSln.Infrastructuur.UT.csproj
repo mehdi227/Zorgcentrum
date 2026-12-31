@@ -15,6 +15,13 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory\ZorgcentrumSln.Infrastrctuur.PatientRepoInMemory.csproj" />
+    <ProjectReference Include="..\ZorgcentrumSln.Infrastructuur.AfspraakRepoDB\ZorgcentrumSln.Infrastructuur.AfspraakRepoDB.csproj" />
+    <ProjectReference Include="..\ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory\ZorgcentrumSln.Infrastructuur.AfspraakRepoInMemory.csproj" />
+    <ProjectReference Include="..\ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory\ZorgcentrumSln.Infrastructuur.ArtsRepoInMemory.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Using Include="Xunit" />
   </ItemGroup>
 

@@ -4,7 +4,7 @@ using ZorgcentrumSln.Buildingblocks.ValueObjects;
 namespace ZorgcentrumSln.Domain.Afspraken;
 
 public class Controle : Afspraak {
-    public Controle(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, PatientId patientId, ArtsId artsId, AfspraakId referentieAfspraakId)
+    private Controle(AfspraakId id, DateTime datumTijdStart, int duurMin, AfdelingId afdelingId, PatientId patientId, ArtsId artsId, AfspraakId referentieAfspraakId)
         : base(id, datumTijdStart, duurMin, afdelingId, patientId, artsId) {
 
         ReferentieAfspraakID = referentieAfspraakId;
@@ -20,8 +20,7 @@ public class Controle : Afspraak {
         AfdelingId afdelingId,
         PatientId patientId,
         ArtsId artsId,
-        AfspraakId referentieAfspraakId) 
-    {
+        AfspraakId referentieAfspraakId) {
         List<Error> errors = new();
 
         var createcommons = GetValidationErrors(id, datumTijdStart, duurMin, afdelingId, patientId, artsId);

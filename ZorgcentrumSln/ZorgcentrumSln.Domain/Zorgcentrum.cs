@@ -23,21 +23,12 @@ public class Zorgcentrum {
         Id = id;
     }
     public ZorgcentrumId Id { get; }
-    private readonly List<Afdeling> _afdelingen = new();
-    public IReadOnlyCollection<Afdeling> Afdelingen => _afdelingen.AsReadOnly();
-    public Result VoegAfdelingToe(Afdeling afdeling) {
-        List<Error> errors = new();
-
-        if (_afdelingen.Contains(afdeling)) {
-            errors.Add(Error.Create("Afdeling bestaat al."));
+    private readonly List<AfdelingId> _afdelingen = new();
+    public IReadOnlyCollection<AfdelingId> Afdelingen => _afdelingen.AsReadOnly();
+    public bool BestaatAfdeling(AfdelingId afdelingId) {
+        if (_afdelingen.Contains(afdelingId)) {
+            return true;
         }
-
-        if (errors.Any()) {
-            return Result.Failure(errors);
-        }
-
-        _afdelingen.Add(afdeling);
-
-        return Result.Success();
+        return false;
     }
 }

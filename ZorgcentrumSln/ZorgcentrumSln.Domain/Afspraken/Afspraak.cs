@@ -67,4 +67,7 @@ public abstract class Afspraak {
         return other is not null &&
             this.Id == other.Id; //vergelijk op basis van de identiteit
     }
+    public override int GetHashCode() {
+        return Id.GetHashCode();
+    }
 }
