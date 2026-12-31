@@ -1,4 +1,4 @@
-﻿namespace AfspraakImprotAppCui {
+﻿namespace AfspraakImportAppCui {
     internal class Program {
         static void Main(string[] args) {
             Console.WriteLine("Hello, World!");

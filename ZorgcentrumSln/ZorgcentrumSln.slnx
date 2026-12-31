@@ -6,7 +6,7 @@
     <Project Path="ZorgcentrumSln.Presentatie/ZorgcentrumSln.Presentatie.csproj" />
   </Folder>
   <Folder Name="/01 Presentatie/AfspraakImportAppCui/">
-    <Project Path="AfspraakImprotAppCui/AfspraakImprotAppCui.csproj" Id="4700e613-65a8-4e9b-97dc-a1a2658b18f9" />
+    <Project Path="AfspraakImprotAppCui/AfspraakImportAppCui.csproj" Id="4700e613-65a8-4e9b-97dc-a1a2658b18f9" />
   </Folder>
   <Folder Name="/01 Presentatie/ArtsImportAppCui/">
     <Project Path="ArtsImportAppCui/ArtsImportAppCui.csproj" Id="19427b02-6631-4cd9-b9d2-de45533a0de5" />
